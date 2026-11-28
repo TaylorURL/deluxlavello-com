@@ -2,7 +2,7 @@
   "name": "deluxlavello-com",
   "private": true,
   "license": "UNLICENSED",
-  "version": "2026.48.1",
+  "version": "2026.48.2",
   "description": "Website for Delux Financial Solutions, a credit education practice in Houston, TX",
   "type": "module",
   "scripts": {
