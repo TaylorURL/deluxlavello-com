@@ -5,16 +5,20 @@ import Footer from '@components/layout/Footer.jsx';
 import Header from '@components/layout/Header.jsx';
 import IconSprite from '@components/layout/IconSprite.jsx';
 import SplitRail from '@taylorurl/split-rail';
+import RouteBoundary from '@components/layout/RouteBoundary.jsx';
 import ViewFrame from '@components/layout/ViewFrame.jsx';
 import ThumbBar from '@components/layout/ThumbBar.jsx';
 import UtilityBar from '@components/layout/UtilityBar.jsx';
 import { PreferencesProvider, usePreferences } from '@context/PreferencesContext.jsx';
+import lazyRoute from '@lib/lazyRoute.js';
 import useTranslation from '@hooks/useTranslation.js';
 import { firmYear } from '@lib/year.js';
 
 // Each page arrives on request. The server build hands in the resolved set
-// instead, so the prerendered document holds the page itself.
-const LAZY = ROUTE_TABLE.map((r) => ({ path: r.path, Component: lazy(r.load) }));
+// instead, so the prerendered document holds the page itself. A page whose
+// file went out with the last release is asked for again before it is given
+// up on - see lazyRoute.
+const LAZY = ROUTE_TABLE.map((r) => ({ path: r.path, Component: lazy(lazyRoute(r.load)) }));
 
 export default function App({ routes = LAZY, year }) {
   return (
@@ -46,21 +50,23 @@ function Site({ routes, year: servedYear }) {
       <UtilityBar />
       <Header />
       <main id="main" tabIndex={-1} className="focus-visible:outline-none">
-        <Suspense fallback={null}>
-          <Routes>
-            {routes.map(({ path, Component }) => (
-              <Route
-                key={path}
-                path={path}
-                element={
-                  <ViewFrame>
-                    <Component />
-                  </ViewFrame>
-                }
-              />
-            ))}
-          </Routes>
-        </Suspense>
+        <RouteBoundary at={pathname}>
+          <Suspense fallback={null}>
+            <Routes>
+              {routes.map(({ path, Component }) => (
+                <Route
+                  key={path}
+                  path={path}
+                  element={
+                    <ViewFrame>
+                      <Component />
+                    </ViewFrame>
+                  }
+                />
+              ))}
+            </Routes>
+          </Suspense>
+        </RouteBoundary>
       </main>
       <Footer year={year}>
         <SplitRail version={__BUILD_VERSION__} year={Number(year)} />
