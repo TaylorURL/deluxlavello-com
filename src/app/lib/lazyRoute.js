@@ -28,6 +28,16 @@
 // succeeds means this tab is holding a document that matches the site again.
 //
 // The third is RouteBoundary, for the reader the reload did not help either.
+// Once a reload has been asked for, this document is leaving. Any other page
+// that fails in it is about to be replaced along with it, so none of them
+// throws: an error screen drawn over a document on its way out is a flash the
+// reader never needed, and an error filed about a page the reader is about to
+// be handed describes nothing that happened to them. The reader who is
+// genuinely stuck - offline, or holding a document that already spent its
+// reload and still cannot load this page - throws exactly as before, reaches
+// the boundary, and is reported.
+let reloading = false;
+
 const ALLOWANCE = 'route-reload';
 const ATTEMPTS = 3;
 const BACKOFF = 350;
@@ -112,8 +122,11 @@ export default function lazyRoute(load) {
     // A reader with no connection has nothing to reload into, and would lose
     // the page they can still read for the browser's own offline screen.
     const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
-    if (!offline && !spent() && spend()) {
-      window.location.reload();
+    if (reloading || (!offline && !spent() && spend())) {
+      if (!reloading) {
+        reloading = true;
+        window.location.reload();
+      }
       // The document is on its way out. Leaving this unsettled holds the
       // loading boundary where it is, so what is on screen stays until the new
       // document replaces it rather than flashing an error screen first.
