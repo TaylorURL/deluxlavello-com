@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '@components/ui/Icon.jsx';
 import Picker from '@components/ui/Picker.jsx';
-import { EMAIL, FOOTER_LINKS, PHONE, SOCIAL } from '@constants/practice/PracticeConstants.js';
+import { EMAIL, FOOTER_LINKS, PHONE, SOCIAL } from '@constants/practices/PracticeConstants.js';
 import useIsCurrent from '@hooks/navigation/useIsCurrent.js';
 import usePreferences from '@hooks/preferences/usePreferences.js';
 

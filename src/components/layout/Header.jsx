@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import ConsultationLink from '@components/ui/ConsultationLink.jsx';
 import Icon from '@components/ui/Icon.jsx';
-import { NAV, SERVICE_GROUPS } from '@constants/practice/PracticeConstants.js';
+import { NAV, SERVICE_GROUPS } from '@constants/practices/PracticeConstants.js';
 import ImageRetryService from '@app/services/images/ImageRetryService.js';
 import useConsultationHref from '@hooks/consultations/useConsultationHref.js';
 import useIsCurrent from '@hooks/navigation/useIsCurrent.js';

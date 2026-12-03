@@ -1,5 +1,5 @@
 import ConsultationLink from '@components/ui/ConsultationLink.jsx';
-import { PHONE } from '@constants/practice/PracticeConstants.js';
+import { PHONE } from '@constants/practices/PracticeConstants.js';
 import useConsultationHref from '@hooks/consultations/useConsultationHref.js';
 
 // On a phone, booking and calling are hidden in the menu after the hero, so
