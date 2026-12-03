@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { LABELS, translate } from '@lib/translate.js';
+import { LABELS, translate } from '@app/utils/translations/TranslationUtility.js';
 
 // The document carries the Spanish for its own page, so the first swap needs no
 // request. Moving to another page needs the rest, which is fetched once, only by

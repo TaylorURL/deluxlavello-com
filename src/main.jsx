@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from '@app/App.jsx';
-import { canonicalPath } from '@lib/paths.js';
+import { canonicalPath } from '@app/utils/routes/PathUtility.js';
 import { META } from '@constants/seo/MetaConstants.js';
 import './styles/index.css';
 

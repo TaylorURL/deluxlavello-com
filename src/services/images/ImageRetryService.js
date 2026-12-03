@@ -17,7 +17,7 @@
 //
 // True while the element still has its one re-request owed or in flight, so a
 // caller knows whether this image has anything left to wait for.
-export default function retryImage(node) {
+export default function ImageRetryService(node) {
   if (!node || typeof window === 'undefined') return false;
   const ask = window.__askImageAgain;
   return typeof ask === 'function' ? ask(node) === true : false;

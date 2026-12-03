@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-export default function CreditGrowth() {
+export default function CreditGrowthView() {
   return (
     <>
       <section className="hero band pb-20 pt-24 max-[860px]:pb-14 max-[860px]:pt-16">

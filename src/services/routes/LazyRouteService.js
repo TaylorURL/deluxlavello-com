@@ -96,7 +96,7 @@ function restore() {
   }
 }
 
-export default function lazyRoute(load) {
+export default function LazyRouteService(load) {
   return async function arrive() {
     let failure;
     try {

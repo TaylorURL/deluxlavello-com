@@ -1,4 +1,4 @@
-export default function Partners() {
+export default function PartnersView() {
   return (
     <>
       <section className="hero band pb-20 pt-24 max-[860px]:pb-14 max-[860px]:pt-16">

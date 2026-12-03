@@ -10,15 +10,15 @@ import ViewFrame from '@components/layout/ViewFrame.jsx';
 import ThumbBar from '@components/layout/ThumbBar.jsx';
 import UtilityBar from '@components/layout/UtilityBar.jsx';
 import { PreferencesProvider, usePreferences } from '@context/preferences/PreferencesContext.jsx';
-import lazyRoute from '@lib/lazyRoute.js';
-import useTranslation from '@app/app/hooks/useTranslation.js';
-import { firmYear } from '@lib/year.js';
+import LazyRouteService from '@app/services/routes/LazyRouteService.js';
+import useTranslation from '@hooks/translations/useTranslation.js';
+import { firmYear } from '@app/utils/dates/YearUtility.js';
 
 // Each page arrives on request. The server build hands in the resolved set
 // instead, so the prerendered document holds the page itself. A page whose
 // file went out with the last release is asked for again before it is given
-// up on - see lazyRoute.
-const LAZY = ROUTE_TABLE.map((r) => ({ path: r.path, Component: lazy(lazyRoute(r.load)) }));
+// up on - see LazyRouteService.
+const LAZY = ROUTE_TABLE.map((r) => ({ path: r.path, Component: lazy(LazyRouteService(r.load)) }));
 
 export default function App({ routes = LAZY, year }) {
   return (

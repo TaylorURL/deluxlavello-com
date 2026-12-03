@@ -1,4 +1,4 @@
-"""List the visible English strings on the site, and what i18n/es.json still owes.
+"""List the visible English strings on the site, and what src/constants/translations/es.json still owes.
 
 The pages are written as React components, so the strings are read from the
 built documents, where every page is already rendered. `npm run i18n` builds
@@ -59,7 +59,7 @@ def strings(html):
 
 def main():
     dictionary = {}
-    words = ROOT / 'i18n' / 'es.json'
+    words = ROOT / 'src' / 'constants' / 'translations' / 'es.json'
     if words.is_file():
         dictionary = json.loads(words.read_text())
 

@@ -10,7 +10,7 @@ Explains the services and the process, then sends people to book a free first co
 
 ## How the Spanish works
 
-Pages are written once, in English. `i18n/es.json` maps each English string to its Spanish, and `src/app/lib/translate.js` walks the text nodes plus the `aria-label`, `alt` and `title` attributes and swaps them in place. There's no translation markup in the components, and a phrase used on several pages is translated once.
+Pages are written once, in English. `src/constants/translations/es.json` maps each English string to its Spanish, and `src/utils/translations/TranslationUtility.js` walks the text nodes plus the `aria-label`, `alt` and `title` attributes and swaps them in place. There's no translation markup in the components, and a phrase used on several pages is translated once.
 
 The catch is that React keeps writing to the nodes it owns. Each node remembers the English it was given and what's currently shown. If it holds neither, React rewrote it, and that text is the new English. A `MutationObserver` batches changes into one pass per microtask, and a pass with nothing to change writes nothing, which is what keeps it from looping.
 
@@ -20,7 +20,7 @@ Language and theme (light, dark, slate, system) are saved in `localStorage` and 
 
 ## When a release moves a page
 
-Each page is its own file, named with a hash of what's in it. A release writes a new set of names and drops the old ones, so a tab left open across a release asks for a file that is no longer there. `src/app/lib/lazyRoute.js` asks again with a `retry` parameter on the address, because the browser keeps the failed import under the original address and a plain second call never reaches the network. Same trick the images use.
+Each page is its own file, named with a hash of what's in it. A release writes a new set of names and drops the old ones, so a tab left open across a release asks for a file that is no longer there. `src/services/routes/LazyRouteService.js` asks again with a `retry` parameter on the address, because the browser keeps the failed import under the original address and a plain second call never reaches the network. Same trick the images use.
 
 If the file is genuinely gone, the document loads again, once per visit. The allowance comes back as soon as any page arrives, so a page that is missing for good never turns into a refresh loop.
 
@@ -31,7 +31,7 @@ If the file is genuinely gone, the document loads again, once per visit. The all
 1. A component in `src/app/views/`.
 2. A line in `src/constants/routes/RouteConstants.js`.
 3. Its title and description in `src/constants/seo/MetaConstants.js`.
-4. Its Spanish in `i18n/es.json`. `npm run i18n` builds the site and lists every visible string that still has none.
+4. Its Spanish in `src/constants/translations/es.json`. `npm run i18n` builds the site and lists every visible string that still has none.
 
 `scripts/prerender.js` writes each route to its own document, with its meta, structured data and the Spanish strings that page uses.
 

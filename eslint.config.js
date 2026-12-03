@@ -67,7 +67,7 @@ export default [
   },
   {
     // Hot reload keeps a component's state only when its file exports components
-    // alone. The entries and the hooks under lib are not reloaded that way.
+    // alone. The entries and the hooks are not reloaded that way.
     files: ['src/components/**/*.jsx', 'src/App.jsx'],
     rules: {
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],

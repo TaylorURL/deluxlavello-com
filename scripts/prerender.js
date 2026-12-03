@@ -13,7 +13,7 @@ const entry = pathToFileURL(join(process.cwd(), 'node_modules/.delux-ssr/EntrySe
 const { render, prepare, META, NOT_FOUND, ORIGIN, STRUCTURED_DATA, firmYear } = await import(entry);
 await prepare();
 
-const dictionary = JSON.parse(readFileSync('i18n/es.json', 'utf8'));
+const dictionary = JSON.parse(readFileSync('src/constants/translations/es.json', 'utf8'));
 const year = firmYear();
 
 const escapeAttr = (value) =>

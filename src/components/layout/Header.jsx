@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import ConsultationLink from '@components/ui/ConsultationLink.jsx';
 import Icon from '@components/ui/Icon.jsx';
 import { NAV, SERVICE_GROUPS } from '@constants/practice/PracticeConstants.js';
-import retryImage from '@lib/retryImage.js';
+import ImageRetryService from '@app/services/images/ImageRetryService.js';
 import useConsultationHref from '@hooks/consultations/useConsultationHref.js';
 import useIsCurrent from '@hooks/navigation/useIsCurrent.js';
 
@@ -162,7 +162,7 @@ export default function Header() {
                 loading="eager"
                 fetchPriority="high"
                 decoding="sync"
-                onError={(event) => retryImage(event.currentTarget)}
+                onError={(event) => ImageRetryService(event.currentTarget)}
               />
             </picture>
             <span className="brand__tag">Financial Solutions</span>

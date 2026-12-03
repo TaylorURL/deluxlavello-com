@@ -5,7 +5,7 @@ import { ROUTE_TABLE } from '@constants/routes/RouteConstants.js';
 
 export { META, NOT_FOUND, ORIGIN } from '@constants/seo/MetaConstants.js';
 export { STRUCTURED_DATA } from '@constants/seo/StructuredDataConstants.js';
-export { firmYear } from '@lib/year.js';
+export { firmYear } from '@app/utils/dates/YearUtility.js';
 
 // Resolved rather than lazy: a prerendered page must hold its own markup.
 let routes = null;

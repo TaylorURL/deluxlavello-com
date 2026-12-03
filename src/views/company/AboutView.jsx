@@ -2,7 +2,7 @@ import ArrivingImage from '@components/ui/ArrivingImage.jsx';
 import CoachPortrait from '@sections/CoachPortrait.jsx';
 import { Link } from 'react-router-dom';
 
-export default function About() {
+export default function AboutView() {
   return (
     <>
       <section className="hero band pb-20 pt-24 max-[860px]:pb-14 max-[860px]:pt-16">
