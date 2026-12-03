@@ -1,13 +1,5 @@
-"""List the visible English strings on the site, and what src/constants/translations/es.json still owes.
-
-The pages are written as React components, so the strings are read from the
-built documents, where every page is already rendered. `npm run i18n` builds
-first. With no arguments it prints the strings that have no Spanish yet; with
---all it prints every string it found.
-
-    npm run i18n
-    python3 scripts/i18n-strings.py --all
-"""
+"""List the visible English strings in the built pages that src/constants/translations/es.json lacks.
+Run with `npm run i18n`; --all prints every string found."""
 
 import html as htmllib
 import json

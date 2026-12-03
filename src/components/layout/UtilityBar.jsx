@@ -1,5 +1,5 @@
 import Icon from '@components/ui/Icon.jsx';
-import { EMAIL, PHONE, SOCIAL } from '@constants/practice/PracticeConstants.js';
+import { EMAIL, PHONE, SOCIAL } from '@constants/practices/PracticeConstants.js';
 
 // A thin strip carries the ways to reach the practice, so the bar below it holds
 // destinations and nothing else.

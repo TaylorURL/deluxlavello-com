@@ -1,9 +1,8 @@
 import { useEffect } from 'react';
 import { LABELS, translate } from '@app/utils/translations/TranslationUtility.js';
 
-// The document carries the Spanish for its own page, so the first swap needs no
-// request. Moving to another page needs the rest, which is fetched once, only by
-// a reader who has chosen Spanish.
+// The document carries the Spanish for its own page, so the first swap needs no request.
+// The rest is fetched once, only for a reader who has chosen Spanish.
 let inline = null;
 const inlineWords = () => {
   if (inline) return inline;
@@ -35,9 +34,8 @@ export default function useTranslation(language, pathname) {
       queued = false;
       translate(root, words);
     };
-    // React rewrites text as state changes and routes load, and each of those
-    // writes arrives here to be translated again. A pass that finds nothing to
-    // change writes nothing, so the observer settles rather than loops.
+    // React rewrites text as state changes, and each write comes back here. A pass that
+    // changes nothing writes nothing, so the observer settles rather than loops.
     const observer = new MutationObserver(() => {
       if (queued) return;
       queued = true;

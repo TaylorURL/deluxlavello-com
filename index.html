@@ -167,10 +167,8 @@
         // A stalled request fires no error event, so each attempt also gets a
         // deadline; past it the image counts as failed and is retried at once.
         var ATTEMPT_MS = 3000;
-        // Image retries live here, not in the bundle, because the header logo
-        // loads before the app runs; the app calls window.__askImageAgain.
-        // A retry adds ?retry=1: the browser caches a failed URL, so the same
-        // URL again never reaches the network.
+        // Image retries live here because the header logo loads before the app runs. A retry adds
+        // ?retry=1: the browser caches a failed URL, so the same URL never reaches the network.
         var state = new WeakMap();
         function reachedBy(target) {
           var reached = state.get(target);
@@ -221,9 +219,8 @@
             })
             .join(', ');
         }
-        // A <picture> never falls back to its <img src> on its own once a webp
-        // fails. Emptying each <source> srcset forces it. Do not remove the
-        // <source> nodes: React owns them and its next update would break.
+        // A <picture> does not fall back to its <img src> once a webp fails; emptying each srcset forces it.
+        // Keep the <source> nodes: React owns them and its next update would break.
         function sameFile(one, other) {
           function bare(address) {
             return String(address || '')
@@ -252,9 +249,8 @@
           var sources = picture.querySelectorAll('source');
           for (var i = 0; i < sources.length; i += 1) sources[i].setAttribute('srcset', '');
         }
-        // At most two retries per image, so a missing file cannot loop: first the
-        // same addresses with ?retry=1, then the <picture> fallback. Returns true
-        // while a retry is still waiting or loading.
+        // At most two retries per image, so a missing file cannot loop.
+        // Returns true while a retry is still waiting or loading.
         function askAgain(target, soon) {
           if (!target) return false;
           var reached = reachedBy(target);
@@ -300,9 +296,8 @@
           );
           return true;
         }
-        // Only eager images inside a <picture> get a deadline on their first
-        // load: they have a fallback to try. Elsewhere a deadline would only
-        // cancel a download that was still coming.
+        // Only eager images inside a <picture> get a first-load deadline: they have a fallback to try.
+        // Elsewhere a deadline would only cancel a download still on its way.
         function watchServedImages() {
           var served = document.querySelectorAll('picture > img');
           for (var i = 0; i < served.length; i += 1) {
@@ -361,9 +356,8 @@
           };
           seen.timer = setTimeout(read, RECOVERY_MS);
         }
-        // The site loads every file from its own origin, so a file from another
-        // host was added by something else (like Chrome's translator) and is
-        // not reported.
+        // Every site file comes from its own origin; a file from another host was added by something
+        // else (like Chrome's translator) and is not reported.
         function elsewhere(address) {
           var text = String(address || '');
           if (text.slice(0, 2) !== '//' && !/^[a-z][a-z0-9+.-]*:/i.test(text)) return false;
@@ -395,9 +389,8 @@
                 ) {
                   return;
                 }
-                // currentSrc is the address actually fetched (srcset and <picture>
-                // pick it). Images are retried before any report; other files are
-                // reported at once.
+                // currentSrc is the address actually fetched. Images are retried before any report;
+                // other files are reported at once.
                 if (event.target.tagName.toLowerCase() === 'img') {
                   var lost = requested(event.target.currentSrc || event.target.src || '');
                   settled(event.target);

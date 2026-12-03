@@ -1,7 +1,5 @@
-// Wraps a lazy page import so a file dropped by a release is asked for again
-// with a `retry` parameter (the browser caches a failed import under its exact
-// address), then the document reloads once per visit; the allowance comes back
-// when any page arrives. Still failing, it throws to RouteBoundary.
+// Retries a lazy page import a release dropped with a `retry` parameter, then reloads the document
+// once per visit. Still failing, it throws to RouteBoundary.
 let reloading = false;
 
 const ALLOWANCE = 'route-reload';
@@ -10,9 +8,8 @@ const BACKOFF = 350;
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// The address the failed import went looking for. Each of these specifiers is
-// rewritten to a real built URL at build time, and the browser names that URL
-// in the error it throws, which is the only place it is written down.
+// The built URL the failed import asked for. The browser names it only in the error it throws,
+// because each specifier is rewritten to a real URL at build time.
 function addressIn(error) {
   const found = String(error?.message || '').match(/\bhttps?:\/\/[^\s'"]+/);
   return found ? found[0] : null;
@@ -93,9 +90,8 @@ export default function LazyRouteService(load) {
         reloading = true;
         window.location.reload();
       }
-      // The document is on its way out. Leaving this unsettled holds the
-      // loading boundary where it is, so what is on screen stays until the new
-      // document replaces it rather than flashing an error screen first.
+      // The document is on its way out. Never settling keeps what is on screen until the new
+      // document replaces it, rather than flashing an error screen first.
       await new Promise(() => {});
     }
     throw failure;

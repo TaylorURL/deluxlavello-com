@@ -1,8 +1,7 @@
 import sprite from './sprite.svg?raw';
 
-// One sprite carries every mark, drawn in currentColor, so a mark takes the ink
-// of the theme it lands in. The file is the drawing; this lifts its definitions
-// into the page once for every <use> to point at.
+// One sprite holds every mark, drawn in currentColor so it takes the theme's ink.
+// This lifts its definitions into the page once for every <use> to point at.
 const defs = sprite.slice(
   sprite.indexOf('<defs>') + '<defs>'.length,
   sprite.lastIndexOf('</defs>'),

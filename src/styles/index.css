@@ -2046,10 +2046,7 @@
     }
   }
 
-  /* On touch screens the footer links keep their look but get touch-target
-     height, so they are easy to tap. */
-  /* Shown only where the thumb is the pointer; the desktop bar already carries
-     the same two actions in reach. */
+  /* Shown only where the thumb is the pointer; the desktop bar already has these actions. */
   .thumb-bar {
     display: none;
   }
