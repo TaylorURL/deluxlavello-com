@@ -522,7 +522,7 @@ console.log('\nA lost image is asked again before the app has hydrated');
 console.log('\nOnly the files this site serves are reported');
 {
   // Chrome's own translation injects a stylesheet from www.gstatic.com into
-  // the page it is translating. It is not one of ours, nothing the reader
+  // the page it is translating. It is not served by this site, nothing the reader
   // came for is missing when it fails, and no change here can reach it.
   const open = () => {
     const dom = new JSDOM(readFileSync(page('/'), 'utf8'), {
