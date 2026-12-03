@@ -28,7 +28,7 @@ If the file is genuinely gone, the document loads again, once per visit. The all
 
 ## Adding a page
 
-1. A component in `src/app/views/`.
+1. A view in `src/views/<domain>/<Name>View.jsx`.
 2. A line in `src/constants/routes/RouteConstants.js`.
 3. Its title and description in `src/constants/seo/MetaConstants.js`.
 4. Its Spanish in `src/constants/translations/es.json`. `npm run i18n` builds the site and lists every visible string that still has none.
