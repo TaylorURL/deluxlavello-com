@@ -1,5 +1,4 @@
-// One table, two consumers: the client wraps each loader in lazy() so a page
-// arrives on request, and the server build awaits them so the prerendered HTML
+// The client wraps each loader in lazy(); the server build awaits them so the prerendered HTML
 // holds the real page rather than a placeholder.
 export const ROUTE_TABLE = [
   { path: '/', load: () => import('@views/home/HomeView.jsx') },

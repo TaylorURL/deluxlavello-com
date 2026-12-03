@@ -1,7 +1,5 @@
-// Writes every route into its own document after the build, so a crawler and a
-// reader are served the page itself rather than an empty shell.
-//
-//     node scripts/prerender.js      (npm run build runs it)
+// Writes every route into its own document after the build, so crawlers and readers get the
+// page itself rather than an empty shell. `npm run build` runs it.
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -46,10 +44,8 @@ const decode = (text) =>
     },
   );
 
-// The Spanish a document needs for its own page, inlined so a reader who has
-// chosen Spanish is not waiting on a request for the first swap. Matched on the
-// text the browser will see: entities decoded, whitespace collapsed, markup and
-// React's text separators out of the way.
+// The Spanish this page needs, inlined so the first swap waits on no request. Matched on the text
+// the browser sees: entities decoded, whitespace collapsed, markup and React separators removed.
 const spanishFor = (html) => {
   const searchable = decode(html.replace(/<!--.*?-->/g, '').replace(/<[^>]+>/g, '\n')).replace(
     /\s+/g,
@@ -69,8 +65,7 @@ const spanishFor = (html) => {
 // only duplicate the image's own request, so they are removed.
 const PRELOAD = /<link\s[^>]*rel="preload"[^>]*as="image"[^>]*\/?>/gi;
 
-// The bundle loads one frame after first paint, and page chunks are not
-// preloaded, so neither competes with the stylesheet and fonts on a slow phone.
+// The bundle loads one frame after first paint so it does not compete with the stylesheet and fonts.
 // A bundle removed by a later deploy reloads the document once; the flag stops a loop.
 const boot = (src) =>
   `<script type="module">

@@ -1,8 +1,5 @@
-// Exercises the built pages the way a browser would: loads one into a DOM,
-// adopts it with the app, and asserts what a reader would see. Run after a
-// build (npm test does both).
-//
-//     node scripts/check-behaviour.mjs
+// Loads each built page into a DOM, adopts it with the app and asserts what a reader would see.
+// Run after a build: `npm test` does both.
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
@@ -95,9 +92,8 @@ const makeDom = (html, url, { theme, lang } = {}) => {
   return window;
 };
 
-// The app is compiled once for node, the same way the prerender compiles it, but
-// against React's development build: that is the one that carries act() and says
-// when the markup it adopts differs from the markup it would have drawn.
+// Compiled against React's development build: only that one carries act() and reports
+// markup that differs from what it would have drawn.
 process.env.NODE_ENV = 'development';
 await build({
   root: ROOT,
@@ -359,9 +355,8 @@ for (const path of ['/', '/services/credit-building/', '/education/', '/disclaim
 
 console.log('\nThe closed mega panel takes no clicks');
 {
-  // It is a fixed layer above the header's z-index that covers the whole viewport
-  // on a phone, so with only opacity: 0 it is invisible and still swallows every
-  // click aimed at the page behind it.
+  // It is a fixed layer above the header that covers a phone's viewport, so with only
+  // opacity: 0 it is invisible yet still swallows every click on the page behind it.
   const css = readdirSync(resolve(DIST, 'assets')).find((f) => /^index-.*\.css$/.test(f));
   const sheet = readFileSync(resolve(DIST, 'assets', css), 'utf8');
   const closed = sheet.match(/\.mega-panel:not\(\.is-open\)\{([^}]*)\}/);
@@ -513,9 +508,8 @@ console.log('\nA lost image is asked again before the app has hydrated');
 
 console.log('\nOnly the files this site serves are reported');
 {
-  // Chrome's own translation injects a stylesheet from www.gstatic.com into
-  // the page it is translating. It is not served by this site, nothing the reader
-  // came for is missing when it fails, and no change here can reach it.
+  // Chrome's translator injects a stylesheet from www.gstatic.com. This site does not serve it,
+  // nothing the reader needs is lost when it fails, and no change here can reach it.
   const open = () => {
     const dom = new JSDOM(readFileSync(page('/'), 'utf8'), {
       url: 'https://deluxlavello.com/',

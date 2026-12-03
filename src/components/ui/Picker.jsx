@@ -1,9 +1,7 @@
 import { useEffect, useRef } from 'react';
 
-// Theme and language are one control pattern: a labelled button that opens a
-// list of choices, with the current one marked. The list is a menu rather than a
-// select because it carries a check, and because one keyboard contract then
-// covers both.
+// Theme and language share one control: a button opening a list with the current choice marked.
+// A menu rather than a select, because it carries a check and one keyboard contract covers both.
 export default function Picker({
   id,
   name,

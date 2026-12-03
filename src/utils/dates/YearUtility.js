@@ -1,6 +1,5 @@
-// The firm's own year rather than the reader's: east of Texas the two differ for
-// the last hours of December, and the line this fills names the firm. The build
-// runs at UTC, which turns the year over six hours early, so it reads the same zone.
+// The firm's year (Central time), not the reader's or the UTC build's: the line it fills names
+// the firm, and UTC turns the year over six hours early.
 export const firmYear = () =>
   new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric' }).format(
     new Date(),

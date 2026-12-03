@@ -1,8 +1,7 @@
 import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
 
-// The head script has already put the stored theme and language on the document
-// before the first paint. These start from the served defaults so the adopted
-// markup matches, then take the stored values once the page is running.
+// The head script sets the stored theme and language before first paint. These start from the
+// served defaults so the adopted markup matches, then take the stored values.
 
 export const Preferences = createContext(null);
 

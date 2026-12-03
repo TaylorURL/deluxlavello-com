@@ -11,9 +11,8 @@ const setMeta = (selector, attribute, value) => {
 // the reader where the address points, so the first page leaves both alone.
 let arrived = false;
 
-// A page reached without a reload still has to say which page it is. Called from
-// inside the page's own boundary, so it runs once the page has loaded and the
-// section a hash names exists to scroll to.
+// Announces the page after a client-side navigation. Runs inside the page's own boundary, so it
+// runs once the page has loaded and the section a hash names exists.
 export default function useRouteChange({ pathname, hash }) {
   useEffect(() => {
     if (!arrived) {
@@ -29,9 +28,8 @@ export default function useRouteChange({ pathname, hash }) {
     setMeta('meta[property="og:url"]', 'content', `${ORIGIN}${path}`);
     setMeta('link[rel="canonical"]', 'href', `${ORIGIN}${path}`);
 
-    // A new page opens at its top, or at the section its address names. Focus
-    // moves to the page itself, so a keyboard or a screen reader starts there
-    // rather than on the link that has just gone.
+    // Focus moves to the page itself, so a keyboard or screen reader starts there rather than
+    // on the link that has just gone.
     const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
     if (target) {
       target.scrollIntoView();

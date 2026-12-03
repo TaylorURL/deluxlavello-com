@@ -7,9 +7,8 @@ const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 
 const { version } = JSON.parse(readFileSync(here('./package.json'), 'utf8'));
 
-// The browser chrome takes a literal colour, and a meta element cannot read a
-// custom property. Lifting the value out of the token block at build time keeps
-// the ground named in one place rather than two that drift apart.
+// A meta theme colour cannot read a custom property, so the value is lifted from the token
+// block at build time to keep it named in one place.
 const themeColor = readFileSync(here('./src/styles/index.css'), 'utf8').match(
   /--delux-navy-950:\s*(#[0-9a-f]{3,8})/i,
 )?.[1];

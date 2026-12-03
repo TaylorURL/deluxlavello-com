@@ -10,9 +10,8 @@ import useIsCurrent from '@hooks/navigation/useIsCurrent.js';
 const COMPACT = '(max-width: 860px)';
 const isCompact = () => window.matchMedia(COMPACT).matches;
 
-// Tab stops in document order, minus the ones a closed panel has taken out of
-// the layout. The active element is kept even when it measures as hidden, so
-// focus already inside a collapsing container still has a place in the list.
+// Tab stops in document order, minus those a closed panel removed. The active element stays even
+// when it measures as hidden, so focus inside a collapsing container still has a place.
 const focusablesIn = (element) =>
   [
     ...element.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
@@ -34,9 +33,8 @@ export default function Header() {
   const trigger = useRef(null);
   const sentinel = useRef(null);
 
-  // The bar is sticky under a utility strip that scrolls away, so its bottom
-  // edge moves between two heights. Reading it as the panel opens is what keeps
-  // the panel against the bar in both states.
+  // The bar sticks under a utility strip that scrolls away, so its bottom edge moves.
+  // Reading it as the panel opens keeps the panel against the bar in both states.
   const openPanel = useCallback((open) => {
     if (open && header.current)
       setPanelTop(Math.round(header.current.getBoundingClientRect().bottom));
@@ -116,9 +114,8 @@ export default function Header() {
     };
   }, [panelOpen, navOpen]);
 
-  // Opening moves focus into the menu, once the menu is on screen to take it.
-  // Its visibility is transitioned, and at the first instant of the transition
-  // it still reads as hidden, which refuses focus; a frame later it does not.
+  // Focus moves into the menu one frame after it opens: at the first instant of its
+  // visibility transition it still reads as hidden and refuses focus.
   useEffect(() => {
     if (!navOpen || !nav.current) return undefined;
     const frame = requestAnimationFrame(() => focusablesIn(nav.current)[0]?.focus());
