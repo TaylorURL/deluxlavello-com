@@ -29,8 +29,8 @@ If the file is genuinely gone, the document loads again, once per visit. The all
 ## Adding a page
 
 1. A component in `src/app/views/`.
-2. A line in `src/app/routeTable.js`.
-3. Its title and description in `src/app/constants/meta.js`.
+2. A line in `src/constants/routes/RouteConstants.js`.
+3. Its title and description in `src/constants/seo/MetaConstants.js`.
 4. Its Spanish in `i18n/es.json`. `npm run i18n` builds the site and lists every visible string that still has none.
 
 `scripts/prerender.js` writes each route to its own document, with its meta, structured data and the Spanish strings that page uses.

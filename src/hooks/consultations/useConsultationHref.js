@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom';
-import { BOOKING } from '@constants/practice.js';
+import { BOOKING } from '@constants/practice/PracticeConstants.js';
 import { canonicalPath } from '@lib/paths.js';
 
 // The consultation button leads to the contact page everywhere except on the

@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '@components/ui/Icon.jsx';
 import Picker from '@components/ui/Picker.jsx';
-import { EMAIL, FOOTER_LINKS, PHONE, SOCIAL } from '@constants/practice.js';
-import useIsCurrent from '@hooks/useIsCurrent.js';
-import { usePreferences } from '@context/PreferencesContext.jsx';
+import { EMAIL, FOOTER_LINKS, PHONE, SOCIAL } from '@constants/practice/PracticeConstants.js';
+import useIsCurrent from '@hooks/navigation/useIsCurrent.js';
+import { usePreferences } from '@context/preferences/PreferencesContext.jsx';
 
 const THEMES = [
   { value: 'light', label: 'Light' },

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { META, NOT_FOUND, ORIGIN } from '@constants/meta.js';
+import { META, NOT_FOUND, ORIGIN } from '@constants/seo/MetaConstants.js';
 import { canonicalPath } from '@lib/paths.js';
 
 const setMeta = (selector, attribute, value) => {

@@ -1,4 +1,4 @@
-import sprite from '@app/assets/sprite.svg?raw';
+import sprite from './sprite.svg?raw';
 
 // One sprite carries every mark, drawn in currentColor, so a mark takes the ink
 // of the theme it lands in. The file is the drawing; this lifts its definitions

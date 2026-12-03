@@ -1,10 +1,10 @@
 import { StaticRouter } from 'react-router';
 import { renderToString } from 'react-dom/server';
 import App from '@app/App.jsx';
-import { ROUTE_TABLE } from '@app/routeTable.js';
+import { ROUTE_TABLE } from '@constants/routes/RouteConstants.js';
 
-export { META, NOT_FOUND, ORIGIN } from '@constants/meta.js';
-export { STRUCTURED_DATA } from '@constants/structuredData.js';
+export { META, NOT_FOUND, ORIGIN } from '@constants/seo/MetaConstants.js';
+export { STRUCTURED_DATA } from '@constants/seo/StructuredDataConstants.js';
 export { firmYear } from '@lib/year.js';
 
 // Resolved rather than lazy: a prerendered page must hold its own markup.

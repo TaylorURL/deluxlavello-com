@@ -3,8 +3,8 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from '@app/App.jsx';
 import { canonicalPath } from '@lib/paths.js';
-import { META } from '@constants/meta.js';
-import './index.css';
+import { META } from '@constants/seo/MetaConstants.js';
+import './styles/index.css';
 
 const container = document.getElementById('root');
 const tree = (

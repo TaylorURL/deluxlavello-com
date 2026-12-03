@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url';
 
 const DIST = 'dist';
 const shell = readFileSync(join(DIST, 'index.html'), 'utf8');
-const entry = pathToFileURL(join(process.cwd(), 'node_modules/.delux-ssr/entry-server.js')).href;
+const entry = pathToFileURL(join(process.cwd(), 'node_modules/.delux-ssr/EntryServer.js')).href;
 const { render, prepare, META, NOT_FOUND, ORIGIN, STRUCTURED_DATA, firmYear } = await import(entry);
 await prepare();
 

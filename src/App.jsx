@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import { ROUTE_TABLE } from '@app/routeTable.js';
+import { ROUTE_TABLE } from '@constants/routes/RouteConstants.js';
 import Footer from '@components/layout/Footer.jsx';
 import Header from '@components/layout/Header.jsx';
 import IconSprite from '@components/layout/IconSprite.jsx';
@@ -9,9 +9,9 @@ import RouteBoundary from '@components/layout/RouteBoundary.jsx';
 import ViewFrame from '@components/layout/ViewFrame.jsx';
 import ThumbBar from '@components/layout/ThumbBar.jsx';
 import UtilityBar from '@components/layout/UtilityBar.jsx';
-import { PreferencesProvider, usePreferences } from '@context/PreferencesContext.jsx';
+import { PreferencesProvider, usePreferences } from '@context/preferences/PreferencesContext.jsx';
 import lazyRoute from '@lib/lazyRoute.js';
-import useTranslation from '@hooks/useTranslation.js';
+import useTranslation from '@app/app/hooks/useTranslation.js';
 import { firmYear } from '@lib/year.js';
 
 // Each page arrives on request. The server build hands in the resolved set
