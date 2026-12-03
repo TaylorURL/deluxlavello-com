@@ -3,8 +3,6 @@
 export const PHONE = { href: 'tel:+17707586195', label: '(770) 758-6195' };
 export const EMAIL = { href: 'mailto:support@deluxlavello.com', label: 'support@deluxlavello.com' };
 
-// The contact page is where the consultation button leads, so on the contact
-// page itself it leads to the booking page instead of back to itself.
 export const BOOKING = 'https://info.deluxlavello.com/consultation';
 
 export const SOCIAL = [

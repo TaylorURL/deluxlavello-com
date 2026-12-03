@@ -376,10 +376,8 @@ console.log('\nThe closed mega panel takes no clicks');
 
 console.log('\nA lost image is asked again before the app has hydrated');
 {
-  // The mark in the header is requested while the document is still being
-  // parsed, so whatever asks for it again has to be in the document rather
-  // than in the bundle. These run the served page's own head script and fail
-  // the mark with nothing hydrated behind it.
+  // The header mark loads before the bundle, so its retry lives in the head
+  // script; these run that script with nothing hydrated.
   const open = () => {
     const dom = new JSDOM(readFileSync(page('/'), 'utf8'), {
       url: 'https://deluxlavello.com/',
@@ -425,10 +423,8 @@ console.log('\nA lost image is asked again before the app has hydrated');
   check('a recovered image is not reported', recovered.reports.length, 0);
   recovered.dom.window.close();
 
-  // A <picture> resolves once, so an <img> whose chosen webp candidate fails
-  // is left empty however well the png underneath it answers. The second ask
-  // is the png: the <source> elements stop offering anything and the element
-  // is pointed at its own address, which it has not yet requested.
+  // A <picture> resolves once, so after a failed webp the second ask empties
+  // the <source> srcsets and falls back to the png.
   const fellBack = open();
   const png = fellBack.window.document.querySelector('img.brand__mark');
   const offered = fellBack.window.document.querySelector('.brand source');
@@ -475,10 +471,8 @@ console.log('\nA lost image is asked again before the app has hydrated');
   check('and not once per attempt', lost.reports.length, 1);
   lost.dom.window.close();
 
-  // A request the network accepts and never answers fires no error event at
-  // all, so nothing above is ever told the first attempt was lost. Nothing is
-  // dispatched here: the mark simply never arrives, which is what a stalled
-  // socket looks like from the page.
+  // A stalled request fires no error event, so none is dispatched here: the
+  // mark simply never arrives.
   const stalled = open();
   const hung = stalled.window.document.querySelector('img.brand__mark');
   const held = stalled.window.document.querySelector('.brand source');
@@ -500,10 +494,8 @@ console.log('\nA lost image is asked again before the app has hydrated');
   check('a mark recovered off a stalled request is not reported', stalled.reports.length, 0);
   stalled.dom.window.close();
 
-  // A reader on a slow connection whose second request is still on the wire
-  // when the recovery window closes had a whole page a moment later. The read
-  // waits for the last attempt to stop being possible rather than filing on a
-  // frame that is still filling.
+  // A second request still in flight when the window closes is not reported:
+  // the read waits until no attempt is left.
   const slow = open();
   const late = slow.window.document.querySelector('img.brand__mark');
   Object.defineProperty(late, 'currentSrc', {

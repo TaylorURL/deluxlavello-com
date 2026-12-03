@@ -1,41 +1,7 @@
-// A page arrives as its own file, and that file's name carries a hash of what
-// is inside it. Every release writes a new set of names and drops the last one,
-// so a tab opened before a release and used after it asks for a file that is no
-// longer there. The import rejects, and the reader taking the link pays for a
-// release they had no part in.
-//
-// Untouched, that cost is the whole site: the rejection reaches React with no
-// boundary over it, the root unmounts, and a reader who was looking at a
-// finished page - header, page, footer - watches all of it go white. Three
-// things stand between them and that, and the first two are here.
-//
-// Asking again is the first, and it has to carry a parameter the first request
-// did not. A dynamic import is resolved through the browser's module registry,
-// and a registry entry that failed is kept: calling import() on the identical
-// address again is answered out of that failure without touching the network,
-// so a plain second call is not a second attempt at all. A different address is
-// a different entry. `retry` is the name the images on this site already use
-// for the same reason - static hosting ignores it, and the reporter strips a
-// query string before it fingerprints, so a genuine repeat files under the
-// fingerprint the first failure did.
-//
-// Loading the document again is the second, for the file that is genuinely
-// gone rather than merely lost on the way. What is stale then is the document
-// in the tab, which names a set of files that no longer exists; a fresh one
-// names the set that does. The allowance is what keeps that from becoming a
-// refresh loop on a page whose file is missing for good - one reload per
-// visit, given back as soon as any page arrives, because an import that
-// succeeds means this tab is holding a document that matches the site again.
-//
-// The third is RouteBoundary, for the reader the reload did not help either.
-// Once a reload has been asked for, this document is leaving. Any other page
-// that fails in it is about to be replaced along with it, so none of them
-// throws: an error screen drawn over a document on its way out is a flash the
-// reader never needed, and an error filed about a page the reader is about to
-// be handed describes nothing that happened to them. The reader who is
-// genuinely stuck - offline, or holding a document that already spent its
-// reload and still cannot load this page - throws exactly as before, reaches
-// the boundary, and is reported.
+// Wraps a lazy page import so a file dropped by a release is asked for again
+// with a `retry` parameter (the browser caches a failed import under its exact
+// address), then the document reloads once per visit; the allowance comes back
+// when any page arrives. Still failing, it throws to RouteBoundary.
 let reloading = false;
 
 const ALLOWANCE = 'route-reload';

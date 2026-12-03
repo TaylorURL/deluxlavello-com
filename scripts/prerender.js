@@ -65,24 +65,13 @@ const spanishFor = (html) => {
   return used;
 };
 
-// React writes an image preload beside any image it is told to fetch early.
-// Rendered to a string there is no head to put it in, and an image preload in
-// the body is a second request for a file the element is already asking for,
-// so these come out of it.
+// React puts image preloads in the body when rendering to a string; there they
+// only duplicate the image's own request, so they are removed.
 const PRELOAD = /<link\s[^>]*rel="preload"[^>]*as="image"[^>]*\/?>/gi;
 
-// Every document is finished before any script runs, so its first frame owes the
-// bundle nothing. A module script still starts downloading as soon as the parser
-// meets it, and on a slow phone that download competes with the stylesheet and
-// the two faces the headline waits on: measured on a throttled mobile run, it
-// moved the largest paint from 1.8s to 2.3s. So the bundle is asked for one frame
-// after the first, and the page's own chunks are not preloaded at all, which is
-// the same competition by another road.
-//
-// A document held open across a deploy names a bundle the next deploy removed.
-// The page it holds still reads perfectly and answers nothing, so a failed load
-// reloads once for the current names, and a flag stops a build that has moved on
-// from looping.
+// The bundle loads one frame after first paint, and page chunks are not
+// preloaded, so neither competes with the stylesheet and fonts on a slow phone.
+// A bundle removed by a later deploy reloads the document once; the flag stops a loop.
 const boot = (src) =>
   `<script type="module">
       const flag = 'delux:bundle-reload'

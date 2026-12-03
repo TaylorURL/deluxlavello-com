@@ -2,15 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* The shapes this site's chrome is built to. Four destinations sit on the bar and
-   the services fan out beneath it, so the bar stays one row at every width and the
-   choice between four paths is made on a surface wide enough to describe them. The
-   footer leads with the practice's name because that is the last thing a reader is
-   left holding. */
-/* nav: n11-mega-menu */
-/* panel: mm3-grouped-columns */
-/* footer: ft1-mast-headed */
-
 /* The element base and the theme tokens. Kept in the base layer so a utility on
    an element always wins over the element's own default. */
 @layer base {
@@ -57,9 +48,8 @@
     line-gap-override: 0%;
   }
 
-  /* The gold ramp is sampled from the monogram in public/brand/logo-1024.webp,
-     and it is the only warm colour on the site. Everything else is a cool
-     neutral or a navy, so the mark is the one thing that reads as metal. */
+  /* The gold comes from the logo (public/brand/logo-1024.webp) and is the only
+     warm colour; keep everything else cool so the logo stands out. */
   :root {
     --delux-gold-veil: #efe0bc;
     --delux-gold-lift: #d4bc8a;
@@ -90,9 +80,8 @@
     --delux-slate-stone: #a7aeb8;
     --delux-slate-bone: #e7e9ec;
 
-    /* Channel triples for the colours that get mixed through rgba(). Each one
-       restates the hex above it, so the two have to move together or the alpha
-       variants drift off the solid ones. */
+    /* RGB copies of the hex colours above, for rgba(). Change both together, or
+       the see-through versions stop matching the solid ones. */
     --delux-navy-rgb: 10, 22, 40;
     --delux-ink-rgb: 15, 27, 45;
     --delux-gold-rgb: 184, 154, 99;
@@ -100,9 +89,8 @@
     --delux-slate-rgb: 31, 35, 41;
   }
 
-  /* Semantic layer. Every value below is aliased per theme in the blocks that
-     follow, so a component never reaches for a primitive. Light is the default:
-     white and mist grounds, with the navy kept for the bands that frame a page. */
+  /* Named roles, set again by each theme below. Components use these, never the
+     raw colours above. Light is the default. */
   :root,
   [data-theme='light'] {
     --bg: var(--delux-white);
@@ -175,8 +163,6 @@
     --container-narrow: 52rem;
     --gutter: 2.5rem;
 
-    /* Soft corners on every surface and control: enough to read as finished,
-       not so much that a table of figures reads as an app. */
     --radius: 8px;
     --radius-sm: 4px;
     --radius-lg: 12px;
@@ -399,9 +385,8 @@
     }
   }
 
-  /* A reader who has asked for less transparency has asked for the same thing,
-     and for the blur behind it to stop as well. none, not blur(0): a zero blur is
-     still a backdrop filter, and it keeps the compositing layer. */
+  /* Same for readers who ask for less transparency. Use none, not blur(0): a zero
+     blur is still a filter and keeps the extra rendering layer. */
   @media (prefers-reduced-transparency: reduce) {
     :root {
       --header-bg: var(--header-solid);
@@ -414,9 +399,8 @@
   }
 }
 
-/* The components the chrome and the content blocks are drawn from. Page layout
-   is written as utilities where it is used; what stays here is the styling that
-   hangs on state, on a pseudo-element or on a descendant a page does not own. */
+/* Page layout is written as utilities where it is used. Only styles that hang on
+   state, a pseudo-element or a child the page does not own belong here. */
 @layer components {
   /* Parked at the scroll threshold so the bar's floating state is a crossing to
      observe rather than a number to read on every frame. */
@@ -429,10 +413,8 @@
     pointer-events: none;
   }
 
-  /* The bands that frame a page - the utility strip, each page's opening, the
-     closing call to action and the footer - sit on navy in every theme. They
-     restate the semantic tokens rather than their own colours, so anything
-     inside one takes the band's ink without knowing where it is. */
+  /* The navy bands (top strip, page openings, closing call, footer) reset the role
+     colours, so anything inside picks up the band's colours on its own. */
   .band,
   .utility,
   .cta-band,
@@ -526,9 +508,8 @@
     color: var(--text-soft);
   }
 
-  /* The first thing a keyboard reaches is also the first thing a switch or a head
-     pointer aims at, so the box carries the touch floor. It is out of flow, so the
-     height it gains comes off nothing. */
+  /* Full touch-target height for switch and head-pointer users; it is out of
+     flow, so the extra height moves nothing. */
   .skip-link {
     position: absolute;
     left: var(--s4);
@@ -570,9 +551,6 @@
     overflow-wrap: break-word;
   }
 
-  /* One sprite carries every icon, so a mark takes the ink and the accent of the
-     theme it lands in rather than baking a colour into a file the page cannot
-     reach. */
   .sprite {
     position: absolute;
     width: 0;
@@ -587,10 +565,8 @@
     vertical-align: -0.2em;
   }
 
-  /* A surface here is a ground and a rule, not a floating pane. Glass belongs to
-     the two places a reader looks through something at the page behind it, the
-     bar and the panel; a translucent card under every block would turn unlike
-     things into one kind of object. */
+  /* Surfaces are a background and a line, not glass. Keep glass for the bar and
+     the services panel, the only places the page shows through. */
   .card,
   .panel,
   .callout,
@@ -737,9 +713,8 @@
     height: 1.05rem;
   }
 
-  /* On a phone the strip carries the number and the profiles and nothing else.
-     The address is not tappable and the email address is long enough to wrap the
-     row on its own; both stay a tap away on the contact page and in the footer. */
+  /* On a phone the strip keeps only the number and the profiles: the long email
+     would wrap the row, and both it and the address are in the footer. */
   @media (max-width: 46rem) {
     /* .utility li carries the display for every row here, so hiding one takes the
        same reach or it never lands. */
@@ -762,9 +737,8 @@
       gap: var(--s4);
     }
 
-    /* The box grows to a touch target while the type stays at the strip's size.
-       The boxes tile edge to edge around the icons, so the width comes out of the
-       empty middle of the strip rather than out of the row itself. */
+    /* The box grows to a touch target while the text stays small; the extra width
+       comes from the strip's empty middle, not the row. */
     .utility__social {
       gap: 0;
     }
@@ -784,9 +758,8 @@
     }
   }
 
-  /* The bar is a full-width band on a hairline. A floating pill leaves the strip
-     around it transparent, and everything the page scrolls past reads straight
-     through it. */
+  /* A full-width bar, not a floating pill: a pill leaves see-through gaps that the
+     scrolling page shows through. */
   .site-header {
     position: sticky;
     top: 0;
@@ -967,9 +940,8 @@
     display: none;
   }
 
-  /* Closed, the panel is still a fixed layer above the page at the nav's z-index,
-     and on a phone it covers the whole viewport. Without this it is invisible and
-     still takes every click aimed at what is behind it. */
+  /* The closed panel is still a fixed layer over the page (the whole screen on a
+     phone); without this it is invisible but blocks every click. */
   .mega-panel:not(.is-open) {
     pointer-events: none;
     visibility: hidden;
@@ -1542,9 +1514,8 @@
     border-radius: calc(var(--radius-lg) - var(--s3));
   }
 
-  /* A photograph gets the same pane as everything else, with the frame carrying
-     the glass and the image sitting inside it on a smaller curve. The sweep is
-     the one place the site draws a reflection rather than implying one. */
+  /* The frame carries the glass and the photo sits inside on a smaller corner
+     radius. */
   .plate {
     min-width: 0;
     margin: 0;
@@ -1662,9 +1633,8 @@
       radial-gradient(ellipse 50% 120% at 100% 100%, var(--band-lift), transparent 70%), var(--band);
   }
 
-  /* The attribution rail closes the footer flush with its bottom edge, as it
-     does on every TaylorURL site, so the space under the legal lines is theirs
-     rather than the footer's. */
+  /* The attribution rail sits flush with the footer's bottom edge, the same on
+     every TaylorURL site. */
   .site-footer {
     padding-block: var(--s8) 0;
     background: var(--band-deep);
@@ -1805,10 +1775,6 @@
     display: block;
   }
 
-  /* Theme and language are one control pattern: a labelled button that opens a
-     list of choices, with the current one marked. The list is a menu rather than
-     a select because it carries an icon and a check, and because the same
-     keyboard contract then covers both. */
   .chrome {
     display: flex;
     align-items: center;
@@ -1947,9 +1913,8 @@
     color: var(--accent-ink);
   }
 
-  /* A row carrying a paragraph rather than a line aligns to the top of the row, so
-     the number, the mark and the trailing label stay level with the title instead
-     of with the last line of the description. */
+  /* Rows with a paragraph align to the top, so the number, icon and label line up
+     with the title, not the last line of the text. */
   .index--wide a {
     grid-template-columns: 3.5rem 3.25rem minmax(0, 1fr) auto;
     align-items: start;
@@ -2004,9 +1969,8 @@
     color: var(--accent-ink-strong);
   }
 
-  /* The short list - one line to a service - lays out as a row of cards, each
-     a whole target, with the number set in a navy tile. The wide list keeps the
-     ruled rows above, because a paragraph does not fit a card this narrow. */
+  /* The short list (one line per service) is a row of clickable cards; the long
+     list keeps the rows above, since a paragraph does not fit a narrow card. */
   .index:not(.index--wide) {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2082,9 +2046,8 @@
     }
   }
 
-  /* A finger needs a target a text link does not give it. On a touch screen the
-     footer's links keep their look and gain the height, so a row of them stops
-     being three lines of type that have to be hit exactly. */
+  /* On touch screens the footer links keep their look but get touch-target
+     height, so they are easy to tap. */
   /* Shown only where the thumb is the pointer; the desktop bar already carries
      the same two actions in reach. */
   .thumb-bar {
@@ -2092,11 +2055,8 @@
   }
 
   @media (max-width: 860px) {
-    /* The number and the booking page are this site's two real actions, and on a
-       phone both of them sit inside the menu once the reader has scrolled past
-       the hero. The bar carries them at the edge the thumb already rests on. It
-       sits under the open menu rather than over it, and it clears the device
-       inset so nothing lands under the home indicator. */
+    /* Sits under the open menu, not over it, and clears the device inset so
+       nothing lands under the home indicator. */
     .thumb-bar {
       position: fixed;
       right: 0;
@@ -2121,9 +2081,8 @@
       flex: 0 1 auto;
     }
 
-    /* The bar stands over the foot of the page, so the page ends above it. The
-       space it keeps takes the footer's ground, so the page does not end on a
-       strip of white under the footer. */
+    /* Room for the bar at the end of the page, in the footer's colour so the page
+       does not end on a white strip. */
     body {
       --thumb-clear: calc(var(--touch) + var(--s6) + env(safe-area-inset-bottom));
       padding-bottom: var(--thumb-clear);
@@ -2145,10 +2104,8 @@
       gap: 0 var(--s5);
     }
 
-    /* A short label leaves a box narrower than a fingertip even at full height, so
-       the box carries padding the label does not need. The row gives the same
-       width back through its gap and its start margin, which is what keeps every
-       link on the pixel it was on. */
+    /* Padding widens short labels to a fingertip; the row's gap and start margin
+       give that width back, so no link moves. */
     .site-footer__links a {
       padding-inline: var(--s2);
     }
@@ -2165,21 +2122,16 @@
       gap: var(--s2);
     }
 
-    /* A backdrop filter makes the element the containing block for every fixed
-       descendant, so a filter on the bar resolves the full-screen menu inside it
-       against the bar rather than the viewport: scrolled down, its links sit
-       hundreds of pixels above the top of the screen. The bar carries no filter
-       at this width, and it does not need one, because it is opaque here. */
+    /* No backdrop filter here: it would make the full-screen menu position against
+       the bar instead of the screen and push its links off the top. */
     .site-header {
       background: var(--header-solid);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
 
-    /* The menu is capped at the screen, so anything past that height has to be
-       reachable inside it. Centring stays safe: a list taller than the screen
-       centres past its own top edge and loses the rows above it. The contained
-       overscroll stops the page behind from taking the last flick. */
+    /* The menu scrolls inside the screen height. Safe centring keeps a tall list
+       from losing its top rows; contained overscroll keeps the page still. */
     .site-nav {
       position: fixed;
       inset: 0;
@@ -2205,9 +2157,8 @@
       border-bottom-color: var(--line);
     }
 
-    /* Stacked and centred, a short label leaves a box narrower than a fingertip.
-       The floor widens the box around the label rather than the label itself, and
-       a centred column absorbs the width without anything moving. */
+    /* A minimum width makes short labels a fingertip wide; the centred column
+       absorbs it, so nothing moves. */
     .site-nav a {
       min-width: var(--touch);
       font-size: var(--text-lg);
@@ -2240,9 +2191,8 @@
       padding-block: var(--s5) var(--s8);
     }
 
-    /* The open menu locks the body's scroll, which takes the sticky bar's
-       containment with it and drops the bar back to its place in the document.
-       The close button holds the corner it was tapped in by leaving the bar. */
+    /* Locking the body scroll drops the sticky bar back into place, so the close
+       button leaves the bar to stay in the corner it was tapped in. */
     .nav-toggle.is-open {
       position: fixed;
       top: var(--s3);
@@ -2268,9 +2218,8 @@
       translate: 0 calc(-1 * var(--s2));
     }
 
-    /* Two columns on a phone: the counter, then everything else. The mark sits
-       beside the title rather than spanning rows, which is what keeps it out
-       from behind the description. */
+    /* Two columns on a phone; the icon sits beside the title, not across rows, so
+       it stays out from behind the description. */
     .index a {
       grid-template-columns: 2.25rem minmax(0, 1fr);
       align-items: center;

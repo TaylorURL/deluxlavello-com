@@ -1,15 +1,8 @@
 import { Component } from 'react';
 import { Link } from 'react-router-dom';
 
-// The page area's last resort. A page that fails to arrive throws where React
-// is rendering, and an error with no boundary over it costs the whole root:
-// React unmounts everything, so a reader who was looking at a finished page
-// watches the header, the page and the footer go white together. That is the
-// worst version of a missing file and it is the one this prevents.
-//
-// It sits above the loading boundary rather than inside it, because what
-// fails is the page's own arrival. The site around it keeps rendering, so
-// whatever is on screen is still a page of this site with a way off it.
+// Catches a page that failed to load, so React does not unmount the whole
+// site. Sits above the Suspense boundary so header and footer stay up.
 export default class RouteBoundary extends Component {
   constructor(props) {
     super(props);
@@ -20,9 +13,7 @@ export default class RouteBoundary extends Component {
     return { failed: true };
   }
 
-  // The reader who taps another link has asked for a different page, and that
-  // page has its own file and may well arrive. Clearing on the address is what
-  // lets them leave without reloading.
+  // Clears on a new address, so another link works without a reload.
   componentDidUpdate(previous) {
     if (previous.at !== this.props.at && this.state.failed) {
       this.setState({ failed: false });

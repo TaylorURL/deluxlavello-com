@@ -1,6 +1,5 @@
-// What each route puts in the document head. The prerender writes it into the
-// served HTML, and the client restates it when the reader moves between pages
-// without a reload.
+// Each route's head tags: the prerender writes them into the HTML, and the
+// client sets them again on in-app navigation.
 
 export const ORIGIN = 'https://deluxlavello.com';
 

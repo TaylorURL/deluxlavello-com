@@ -14,10 +14,8 @@ import LazyRouteService from '@app/services/routes/LazyRouteService.js';
 import useTranslation from '@hooks/translations/useTranslation.js';
 import { firmYear } from '@app/utils/dates/YearUtility.js';
 
-// Each page arrives on request. The server build hands in the resolved set
-// instead, so the prerendered document holds the page itself. A page whose
-// file went out with the last release is asked for again before it is given
-// up on - see LazyRouteService.
+// Pages load on request; the server build passes resolved routes instead so
+// the prerendered document holds the page itself.
 const LAZY = ROUTE_TABLE.map((r) => ({ path: r.path, Component: lazy(LazyRouteService(r.load)) }));
 
 export default function App({ routes = LAZY, year }) {

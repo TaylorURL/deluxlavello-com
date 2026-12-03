@@ -1,6 +1,5 @@
-// Three equal cards in a row give a reader no order to read them in. The score
-// range frames the other two and goes first; what shapes a score is the longest
-// block, so it takes the full height of the right column.
+// The score range goes first because it frames the other two; the longest
+// block, what shapes a score, fills the right column.
 
 const TIERS = [
   { name: 'Poor', range: '300-579', span: 279, weight: 0.25 },

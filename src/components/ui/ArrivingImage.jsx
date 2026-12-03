@@ -1,12 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import ImageRetryService from '@app/services/images/ImageRetryService.js';
 
-// A photograph arrives over the placeholder fill rather than replacing it in a
-// single repaint. The served markup carries no hidden state, so a page whose
-// script never runs still shows every image.
-//
-// A request that fails is asked again once before the frame settles on the
-// placeholder; ImageRetryService holds that rule for every image on the site.
+// Fades a photo in over the placeholder. The served markup carries no hidden
+// state, so a page whose script never runs still shows every image.
 export default function ArrivingImage(props) {
   const image = useRef(null);
   const [state, setState] = useState('');

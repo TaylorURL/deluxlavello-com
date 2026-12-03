@@ -2,10 +2,8 @@ import ConsultationLink from '@components/ui/ConsultationLink.jsx';
 import { PHONE } from '@constants/practice/PracticeConstants.js';
 import useConsultationHref from '@hooks/consultations/useConsultationHref.js';
 
-// The number and the booking page are this site's two real actions. On a phone
-// both sit inside the menu once the reader has scrolled past the hero, so this
-// bar carries them at the edge the thumb already rests on. The stylesheet shows
-// it only at that width.
+// On a phone, booking and calling are hidden in the menu after the hero, so
+// this bar keeps them at the bottom edge. The stylesheet shows it only there.
 export default function ThumbBar() {
   const consultation = useConsultationHref();
   return (

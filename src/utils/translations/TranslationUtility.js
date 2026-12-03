@@ -1,12 +1,5 @@
-// The pages are written and served in English, and Spanish is a lookup keyed on
-// the English string itself, so no component carries translation markup and a
-// phrase written once is translated once. Translating walks the text the page
-// already holds and swaps it in place.
-//
-// React owns those text nodes and writes to them only when what it renders
-// changes, so each node remembers the English it was given and the text shown
-// in its place. A node whose value is neither has been rewritten by React since,
-// and what it now holds is the new English.
+// Each node remembers its English and the text shown in its place; a node
+// holding neither was rewritten by React, and that text is the new English.
 
 const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'svg', 'CODE']);
 export const LABELS = ['aria-label', 'alt', 'title'];

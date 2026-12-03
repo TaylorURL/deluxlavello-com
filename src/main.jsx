@@ -15,11 +15,8 @@ const tree = (
   </StrictMode>
 );
 
-// Every route is built into its own document, and a document that already holds
-// its page is adopted rather than drawn again - but only where the document and
-// the router agree on which page this is. The 404 document is stamped for any
-// address the site has no page for. The dev server serves the empty shell with
-// no stamp at all, so it is drawn from nothing.
+// Hydrate only when the prerendered stamp matches this address ('*' is the 404
+// page); the dev server's shell has no stamp, so it renders from scratch.
 const stamp = container.getAttribute('data-prerendered');
 const path = window.location.pathname;
 const agrees = stamp === '*' ? !META[canonicalPath(path)] : stamp === path;
