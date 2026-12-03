@@ -4,7 +4,7 @@ import Icon from '@components/ui/Icon.jsx';
 import Picker from '@components/ui/Picker.jsx';
 import { EMAIL, FOOTER_LINKS, PHONE, SOCIAL } from '@constants/practice/PracticeConstants.js';
 import useIsCurrent from '@hooks/navigation/useIsCurrent.js';
-import { usePreferences } from '@context/preferences/PreferencesContext.jsx';
+import usePreferences from '@hooks/preferences/usePreferences.js';
 
 const THEMES = [
   { value: 'light', label: 'Light' },

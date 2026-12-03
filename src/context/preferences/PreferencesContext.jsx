@@ -1,10 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
 
 // The head script has already put the stored theme and language on the document
 // before the first paint. These start from the served defaults so the adopted
 // markup matches, then take the stored values once the page is running.
 
-const Preferences = createContext(null);
+export const Preferences = createContext(null);
 
 const THEME_KEY = 'delux-theme';
 const LANG_KEY = 'delux-lang';
@@ -78,5 +78,3 @@ export function PreferencesProvider({ children }) {
   );
   return <Preferences.Provider value={value}>{children}</Preferences.Provider>;
 }
-
-export const usePreferences = () => useContext(Preferences);
