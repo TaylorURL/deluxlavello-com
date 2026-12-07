@@ -356,6 +356,32 @@
           };
           seen.timer = setTimeout(read, RECOVERY_MS);
         }
+        // A stylesheet that fails leaves the whole document unstyled and nothing asks
+        // for it again: the app hydrates into bare markup and the reader is left with
+        // it. So the sheet is asked once more, with ?retry=1 because the browser caches
+        // the failed URL, and reported only once that attempt has failed too.
+        var sheetsAsked = [];
+        var sheetsLost = [];
+        function askSheetAgain(target) {
+          var href = target.getAttribute('href');
+          if (!href) return false;
+          // This element is itself the second ask, so its failure is reported rather
+          // than asked a third time.
+          var asked = requested(href);
+          if (asked !== href || sheetsAsked.indexOf(asked) > -1) return false;
+          sheetsAsked.push(asked);
+          var again = document.createElement('link');
+          again.setAttribute('rel', 'stylesheet');
+          var sharing = target.getAttribute('crossorigin');
+          if (sharing !== null) again.setAttribute('crossorigin', sharing);
+          var media = target.getAttribute('media');
+          if (media !== null) again.setAttribute('media', media);
+          again.setAttribute('href', freshen(asked));
+          var parent = target.parentNode || document.head;
+          parent.insertBefore(again, target.nextSibling);
+          return true;
+        }
+        window.__askSheetAgain = askSheetAgain;
         // Every site file comes from its own origin; a file from another host was added by something
         // else (like Chrome's translator) and is not reported.
         function elsewhere(address) {
@@ -398,12 +424,29 @@
                   reportLostImage(event.target, lost);
                   return;
                 }
+                // The stylesheet carries the whole page's appearance, so it is asked
+                // again before any report; the retry's own failure falls through below.
+                if (event.target.tagName.toLowerCase() === 'link' && rel === 'stylesheet') {
+                  if (askSheetAgain(event.target)) return;
+                  // Both asks are spent. The report names the file rather than the
+                  // address it was retried at, and it is filed once however many
+                  // error events the two links fire.
+                  var file = requested(
+                    event.target.href || event.target.getAttribute('href') || '',
+                  );
+                  if (sheetsLost.indexOf(file) > -1) return;
+                  sheetsLost.push(file);
+                  report('resource', 'Failed to load link: ' + file);
+                  return;
+                }
                 report(
                   'resource',
                   'Failed to load ' +
                     event.target.tagName.toLowerCase() +
                     ': ' +
-                    (event.target.currentSrc || event.target.src || event.target.href || ''),
+                    requested(
+                      event.target.currentSrc || event.target.src || event.target.href || '',
+                    ),
                 );
               } else {
                 report('uncaught', event.message, event.error && event.error.stack);

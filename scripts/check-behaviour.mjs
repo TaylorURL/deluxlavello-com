@@ -543,12 +543,25 @@ console.log('\nOnly the files this site serves are reported');
   const ours = injected.window.document.createElement('link');
   ours.rel = 'stylesheet';
   fail(injected.window, ours, '/assets/site-missing.css', 'href');
-  check('a stylesheet of this site still is', injected.reports.length, 1);
+  check('a stylesheet of this site is asked again before any report', injected.reports.length, 0);
+  const asked = injected.window.document.querySelector(
+    'link[href="/assets/site-missing.css?retry=1"]',
+  );
+  check('the second ask carries the retry parameter', Boolean(asked), true);
+  asked.dispatchEvent(new injected.window.Event('error'));
+  check('a stylesheet that never arrives is reported', injected.reports.length, 1);
   check(
-    'and the report names it',
+    'and the report names the file rather than the address it was retried at',
     injected.reports[0] && injected.reports[0].message,
     'Failed to load link: https://deluxlavello.com/assets/site-missing.css',
   );
+  asked.dispatchEvent(new injected.window.Event('error'));
+  check(
+    'nothing is asked a third time',
+    injected.window.document.querySelectorAll('link[href^="/assets/site-missing.css"]').length,
+    2,
+  );
+  check('and the sheet is reported once however often it fails', injected.reports.length, 1);
 
   // An image from another host is left alone as well: asking again would put
   // a second request to somebody else's server on the reader's connection.
@@ -562,6 +575,48 @@ console.log('\nOnly the files this site serves are reported');
     'https://www.gstatic.com/x.png',
   );
   injected.dom.window.close();
+}
+
+console.log('\nA lost page stylesheet is asked again rather than leaving the reader unstyled');
+{
+  // The sheet carries the whole page's appearance and is linked before the bundle
+  // runs, so its recovery lives in the head script; this runs that script.
+  const dom = new JSDOM(readFileSync(page('/'), 'utf8'), {
+    url: 'https://deluxlavello.com/',
+    runScripts: 'dangerously',
+  });
+  const reports = [];
+  dom.window.navigator.sendBeacon = (endpoint, body) => {
+    reports.push(JSON.parse(body));
+    return true;
+  };
+  const sheets = () => [...dom.window.document.querySelectorAll('link[rel="stylesheet"]')];
+  const sheet = sheets()[0];
+  const href = sheet.getAttribute('href');
+  check('the page links its stylesheet', /^\/assets\/index-.*\.css$/.test(href), true);
+  check('the served markup carries no handler of its own', sheet.hasAttribute('onerror'), false);
+  sheet.dispatchEvent(new dom.window.Event('error'));
+  const again = sheets()[1];
+  check('a second ask is linked', Boolean(again), true);
+  check(
+    'it asks for the same file past the failed one',
+    again && again.getAttribute('href'),
+    `${href}?retry=1`,
+  );
+  check(
+    'it keeps the sharing the first one had',
+    again && again.getAttribute('crossorigin'),
+    sheet.getAttribute('crossorigin'),
+  );
+  check('and nothing is reported while it is on the wire', reports.length, 0);
+  again.dispatchEvent(new dom.window.Event('error'));
+  check('a stylesheet that never arrives is reported once', reports.length, 1);
+  check(
+    'and the report names the file the reader lost',
+    reports[0] && reports[0].message,
+    `Failed to load link: https://deluxlavello.com${href}`,
+  );
+  dom.window.close();
 }
 
 console.log(failures ? `\n${failures} failing` : '\nall checks pass');
