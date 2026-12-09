@@ -3,8 +3,8 @@
 let reloading = false;
 
 const ALLOWANCE = 'route-reload';
-const ATTEMPTS = 3;
-const BACKOFF = 350;
+const ATTEMPTS = 4;
+const BACKOFF = 400;
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -35,19 +35,19 @@ function spent() {
   try {
     return store()?.getItem(ALLOWANCE) === '1';
   } catch {
-    // A reload that cannot be counted is the one that loops, so without
-    // somewhere to remember it the reader gets the error screen instead.
     return true;
   }
 }
 
+// A reload that cannot be counted is the one that loops, so the allowance is read back:
+// a client whose storage is blocked or cleared on every load is never sent round again.
 function spend() {
   try {
     store()?.setItem(ALLOWANCE, '1');
+    return store()?.getItem(ALLOWANCE) === '1';
   } catch {
     return false;
   }
-  return true;
 }
 
 function restore() {
@@ -70,9 +70,11 @@ export default function LazyRouteService(load) {
       failure = error;
     }
 
+    // Each wait triples, so a few seconds of lost requests against a file that is still
+    // the current one is ridden out here rather than spent on a reload asking the same address.
     const address = addressIn(failure);
     for (let attempt = 2; address && attempt <= ATTEMPTS; attempt += 1) {
-      await pause(BACKOFF * (attempt - 1));
+      await pause(BACKOFF * 3 ** (attempt - 2));
       try {
         const page = await askAgain(address, attempt);
         restore();
