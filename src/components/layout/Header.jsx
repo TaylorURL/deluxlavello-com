@@ -212,9 +212,8 @@ export default function Header() {
           </nav>
         </div>
       </header>
-      {/* The panel's visibility is transitioned, so a closed panel would keep its
-          links in the tab order for the length of the fade. inert takes them out
-          of reach on the click instead. */}
+      {/* visibility is transitioned, so a closed panel keeps its links tabbable through
+          the fade; inert removes them on the click. */}
       <div
         className={`mega-panel${panelOpen ? ' is-open' : ''}`}
         id="panel-services"
