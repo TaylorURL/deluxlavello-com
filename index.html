@@ -356,10 +356,8 @@
           };
           seen.timer = setTimeout(read, RECOVERY_MS);
         }
-        // A stylesheet that fails leaves the whole document unstyled and nothing asks
-        // for it again: the app hydrates into bare markup and the reader is left with
-        // it. So the sheet is asked once more, with ?retry=1 because the browser caches
-        // the failed URL, and reported only once that attempt has failed too.
+        // A failed stylesheet leaves the page unstyled and is never re-requested, so ask once
+        // more with ?retry=1 (the browser caches the failed URL) and report only if that fails.
         var sheetsAsked = [];
         var sheetsLost = [];
         function askSheetAgain(target) {
@@ -428,9 +426,8 @@
                 // again before any report; the retry's own failure falls through below.
                 if (event.target.tagName.toLowerCase() === 'link' && rel === 'stylesheet') {
                   if (askSheetAgain(event.target)) return;
-                  // Both asks are spent. The report names the file rather than the
-                  // address it was retried at, and it is filed once however many
-                  // error events the two links fire.
+                  // Both asks are spent: report the file, not its ?retry=1 address, once
+                  // however many error events the two links fire.
                   var file = requested(
                     event.target.href || event.target.getAttribute('href') || '',
                   );
