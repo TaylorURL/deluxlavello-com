@@ -544,22 +544,33 @@ console.log('\nOnly the files this site serves are reported');
   ours.rel = 'stylesheet';
   fail(injected.window, ours, '/assets/site-missing.css', 'href');
   check('a stylesheet of this site is asked again before any report', injected.reports.length, 0);
-  const asked = injected.window.document.querySelector(
-    'link[href="/assets/site-missing.css?retry=1"]',
-  );
-  check('the second ask carries the retry parameter', Boolean(asked), true);
-  asked.dispatchEvent(new injected.window.Event('error'));
+  const ask = (n) =>
+    injected.window.document.querySelector(`link[href="/assets/site-missing.css?retry=${n}"]`);
+  check('the second ask carries the retry parameter', Boolean(ask(1)), true);
+  ask(1).dispatchEvent(new injected.window.Event('error'));
+  check('a failed second ask is not reported while another is due', injected.reports.length, 0);
+  check('the next ask waits rather than going at once', Boolean(ask(2)), false);
+  injected.window.dispatchEvent(new injected.window.Event('online'));
+  check('and goes as soon as the browser is back online', Boolean(ask(2)), true);
+  ask(2).dispatchEvent(new injected.window.Event('error'));
+  injected.window.dispatchEvent(new injected.window.Event('online'));
+  ask(3).dispatchEvent(new injected.window.Event('error'));
+  injected.window.dispatchEvent(new injected.window.Event('online'));
+  check('nothing is reported while any ask is left', injected.reports.length, 0);
+  ask(4).dispatchEvent(new injected.window.Event('error'));
   check('a stylesheet that never arrives is reported', injected.reports.length, 1);
   check(
     'and the report names the file rather than the address it was retried at',
     injected.reports[0] && injected.reports[0].message,
     'Failed to load link: https://deluxlavello.com/assets/site-missing.css',
   );
-  asked.dispatchEvent(new injected.window.Event('error'));
+  ask(4).dispatchEvent(new injected.window.Event('error'));
+  ask(1).dispatchEvent(new injected.window.Event('error'));
+  injected.window.dispatchEvent(new injected.window.Event('online'));
   check(
-    'nothing is asked a third time',
+    'nothing is asked past the last ask',
     injected.window.document.querySelectorAll('link[href^="/assets/site-missing.css"]').length,
-    2,
+    5,
   );
   check('and the sheet is reported once however often it fails', injected.reports.length, 1);
 
@@ -610,6 +621,20 @@ console.log('\nA lost page stylesheet is asked again rather than leaving the rea
   );
   check('and nothing is reported while it is on the wire', reports.length, 0);
   again.dispatchEvent(new dom.window.Event('error'));
+  check('a second ask lost with the connection is not reported yet', reports.length, 0);
+  await new Promise((done) => setTimeout(done, 2200));
+  const third = sheets().find((node) => node.getAttribute('href') === `${href}?retry=2`);
+  check('a few seconds later the sheet is asked again', Boolean(third), true);
+  third.dispatchEvent(new dom.window.Event('error'));
+  dom.window.dispatchEvent(new dom.window.Event('online'));
+  sheets()
+    .find((node) => node.getAttribute('href') === `${href}?retry=3`)
+    .dispatchEvent(new dom.window.Event('error'));
+  dom.window.dispatchEvent(new dom.window.Event('online'));
+  check('nothing is reported while any ask is left', reports.length, 0);
+  sheets()
+    .find((node) => node.getAttribute('href') === `${href}?retry=4`)
+    .dispatchEvent(new dom.window.Event('error'));
   check('a stylesheet that never arrives is reported once', reports.length, 1);
   check(
     'and the report names the file the reader lost',
