@@ -1,10 +1,12 @@
 // Retries a lazy page import a release dropped with a `retry` parameter, then reloads the document
-// once per visit. Still failing, it throws to RouteBoundary.
+// once per visit if that file is really gone. Still failing, it throws to RouteBoundary.
 let reloading = false;
 
 const ALLOWANCE = 'route-reload';
 const ATTEMPTS = 4;
 const BACKOFF = 400;
+// Long enough for an answer on a connection that is merely slow.
+const STATUS_MS = 4000;
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -50,6 +52,32 @@ function spend() {
   }
 }
 
+// A dropped request and a file a release moved throw the same error, so the address is
+// asked for directly. Only an answer saying it is gone is worth a reload; no answer at all
+// means the connection, and reloading then costs the reader the page they still have.
+function askStatus(address) {
+  return new Promise((settle) => {
+    try {
+      const call = new XMLHttpRequest();
+      call.open('HEAD', address, true);
+      call.timeout = STATUS_MS;
+      call.onload = () => settle(call.status);
+      call.onerror = () => settle(0);
+      call.ontimeout = () => settle(0);
+      call.send();
+    } catch {
+      settle(0);
+    }
+  });
+}
+
+// Unnamed by the browser leaves nothing to ask about, so a reload stays the only recovery.
+async function gone(address) {
+  if (!address) return true;
+  const status = await askStatus(address);
+  return status === 404 || status === 410;
+}
+
 function restore() {
   try {
     store()?.removeItem(ALLOWANCE);
@@ -87,7 +115,8 @@ export default function LazyRouteService(load) {
     // A reader with no connection has nothing to reload into, and would lose
     // the page they can still read for the browser's own offline screen.
     const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
-    if (reloading || (!offline && !spent() && spend())) {
+    const missing = reloading || offline ? false : await gone(address);
+    if (reloading || (!offline && missing && !spent() && spend())) {
       if (!reloading) {
         reloading = true;
         window.location.reload();
