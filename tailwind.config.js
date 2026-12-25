@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{js,jsx}'],
+  content: ['./index.html', './src/**/*.{html,js,jsx}'],
   // The stylesheet has its own element base; Preflight would reset list markers and heading sizes.
   // `container` is a component name here, not Tailwind's breakpoint box.
   corePlugins: { preflight: false, container: false },

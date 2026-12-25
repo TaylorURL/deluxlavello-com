@@ -4,5 +4,11 @@
   "trailingComma": "all",
   "printWidth": 100,
   "tabWidth": 2,
-  "jsxSingleQuote": false
+  "jsxSingleQuote": false,
+  "overrides": [
+    {
+      "files": "src/components/layout/ErrorReportScript.html",
+      "options": { "printWidth": 96 }
+    }
+  ]
 }
