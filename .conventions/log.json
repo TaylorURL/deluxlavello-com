@@ -1,0 +1,171 @@
+{
+  "ran": "2026-12-31",
+  "rules": {
+    "folders": 1,
+    "names": 1,
+    "migrations": 1,
+    "shared-state": 1,
+    "tests": 1,
+    "comments": 1,
+    "md-files": 2,
+    "what-stays-as-it-is": 1
+  },
+  "files": {
+    ".agents/Project.md": "539d8402b0cc md-files:6da3e66a1712",
+    "README.md": "4eeef8154725",
+    "eslint.config.js": "605f5cbeb996",
+    "middleware.js": "cc5b935946d7",
+    "postcss.config.js": "e32657baf631",
+    "scripts/BehaviourCheckService.mjs": "21073bf76ed6",
+    "scripts/PrerenderService.js": "1d9a5dd3c82b",
+    "scripts/TranslationCheckService.py": "6776e59b5d50",
+    "scripts/behaviour/BuiltPageUtility.mjs": "be2bbafc16d7",
+    "scripts/behaviour/CheckResultService.mjs": "1ac8a23eb35a shared-state:d8c899ee1b7c",
+    "scripts/behaviour/HeadScriptCheckService.mjs": "b225954845e0",
+    "scripts/behaviour/HydratedPageCheckService.mjs": "5fe657d8e61f",
+    "scripts/behaviour/PageHydrationService.jsx": "ca2e9044cdf6",
+    "scripts/behaviour/PageLoadService.mjs": "4dc0b80ce598 shared-state:4eb6cf054279",
+    "scripts/behaviour/ServedDocumentCheckService.mjs": "2582dfe71c70",
+    "src/App.jsx": "927d994794e3",
+    "src/EntryServer.jsx": "02b21c8b40f4",
+    "src/components/layout/Footer.jsx": "e235e0e3f279",
+    "src/components/layout/Header.jsx": "48914cf66610",
+    "src/components/layout/IconSprite.jsx": "96837a360b2a",
+    "src/components/layout/RouteBoundary.jsx": "e32726eba262",
+    "src/components/layout/ThumbBar.jsx": "bf70de8e1747",
+    "src/components/layout/UtilityBar.jsx": "7c75f581d64a",
+    "src/components/layout/ViewFrame.jsx": "3804e56e193d",
+    "src/components/sections/CoachPortrait.jsx": "0492d3e46ef6",
+    "src/components/sections/CreditFigures.jsx": "4ebd6d87e024",
+    "src/components/ui/ArrivingImage.jsx": "073987dfdf1e",
+    "src/components/ui/ConsultationLink.jsx": "2314fb46f493",
+    "src/components/ui/Icon.jsx": "2260a42b7db9",
+    "src/components/ui/Picker.jsx": "f1be20e9ed00",
+    "src/constants/practices/PracticeConstants.js": "0ce9d3bfce45",
+    "src/constants/routes/RouteConstants.js": "e38d3e2f02b6",
+    "src/constants/seo/MetaConstants.js": "eac897acbe3d",
+    "src/constants/seo/StructuredDataConstants.js": "67d1ac281851",
+    "src/context/preferences/PreferencesContext.jsx": "43105ba3fdef",
+    "src/hooks/consultations/useConsultationHref.js": "1432aff46716",
+    "src/hooks/navigation/useIsCurrent.js": "6ba08243cf29",
+    "src/hooks/navigation/useRouteChange.js": "eaa183b67c37",
+    "src/hooks/preferences/usePreferences.js": "bd83e278eed7",
+    "src/hooks/translations/useTranslation.js": "b13b9635412f",
+    "src/main.jsx": "65946e5dcd92",
+    "src/services/images/ImageRetryService.js": "33cd8ab107c9",
+    "src/services/imports/ImportRetryService.js": "c385fa4690f4",
+    "src/services/routes/LazyRouteService.js": "556f65c43f03",
+    "src/services/translations/TranslationService.js": "930bf0d8896a",
+    "src/utils/dates/YearUtility.js": "e09054103e63",
+    "src/utils/routes/PathUtility.js": "6bcf04675076",
+    "src/views/errors/NotFoundView.jsx": "7c4e50fff0c7",
+    "src/views/home/HomeView.jsx": "61d970465f4b",
+    "src/views/legal/DisclaimerView.jsx": "45bb5ff1c2aa",
+    "src/views/legal/PrivacyView.jsx": "02eeb48af9a5",
+    "src/views/legal/TermsView.jsx": "f351f56400b1",
+    "src/views/practices/AboutView.jsx": "8d264ca7dcbf",
+    "src/views/practices/ContactView.jsx": "eed940fb186b",
+    "src/views/practices/EducationView.jsx": "7bba9b13ecac",
+    "src/views/practices/HowItWorksView.jsx": "1b93e1dd87cd",
+    "src/views/practices/PartnersView.jsx": "44422e9e78fc",
+    "src/views/services/CreditBuildingAndGrowthView.jsx": "dddd39cfd53f",
+    "src/views/services/CreditBuildingView.jsx": "b717b6dc7241",
+    "src/views/services/CreditGrowthView.jsx": "92971799438e",
+    "src/views/services/DebtLawsuitResponseView.jsx": "7aa006fdbef2",
+    "src/views/services/ServicesView.jsx": "f89524390d93",
+    "tailwind.config.js": "44c06dc44de6",
+    "vite.config.js": "4c500fe4ae16"
+  },
+  "states": {
+    "saved theme and language": {
+      "writers": "src/context/preferences/PreferencesContext.jsx",
+      "guard": "none needed, src/context/preferences/PreferencesContext.jsx:19",
+      "verdict": "harmless"
+    },
+    "route reload allowance": {
+      "writers": "src/services/routes/LazyRouteService.js",
+      "guard": "src/services/routes/LazyRouteService.js:100",
+      "verdict": "guarded"
+    },
+    "page reload under way": {
+      "writers": "src/services/routes/LazyRouteService.js",
+      "guard": "src/services/routes/LazyRouteService.js:101",
+      "verdict": "guarded"
+    },
+    "bundle reload flag": {
+      "writers": "scripts/PrerenderService.js",
+      "guard": "scripts/PrerenderService.js:81",
+      "verdict": "guarded"
+    },
+    "reporter console switch": {
+      "writers": "src/components/layout/ErrorReportScript.html",
+      "guard": "none needed, src/components/layout/ErrorReportScript.html:10",
+      "verdict": "harmless"
+    },
+    "fault report count and held errors": {
+      "writers": "src/components/layout/ErrorReportScript.html",
+      "guard": "none needed, src/components/layout/ErrorReportScript.html:76",
+      "verdict": "harmless"
+    },
+    "image retries per image": {
+      "writers": "src/components/layout/ErrorReportScript.html",
+      "guard": "src/components/layout/ErrorReportScript.html:204",
+      "verdict": "guarded"
+    },
+    "stylesheet retries per file": {
+      "writers": "src/components/layout/ErrorReportScript.html",
+      "guard": "src/components/layout/ErrorReportScript.html:336",
+      "verdict": "guarded"
+    },
+    "Spanish words loaded once": {
+      "writers": "src/hooks/translations/useTranslation.js",
+      "guard": "src/hooks/translations/useTranslation.js:26",
+      "verdict": "guarded"
+    },
+    "remembered English per node and title": {
+      "writers": "src/services/translations/TranslationService.js",
+      "guard": "src/hooks/translations/useTranslation.js:69",
+      "verdict": "guarded"
+    },
+    "first page seen": {
+      "writers": "src/hooks/navigation/useRouteChange.js",
+      "guard": "none needed, src/hooks/navigation/useRouteChange.js:12",
+      "verdict": "one writer"
+    },
+    "page scroll lock": {
+      "writers": "src/components/layout/Header.jsx",
+      "guard": "none needed, src/components/layout/Header.jsx:60",
+      "verdict": "one writer"
+    },
+    "server build routes": {
+      "writers": "src/EntryServer.jsx",
+      "guard": "none needed, scripts/PrerenderService.js:12",
+      "verdict": "one writer"
+    },
+    "pause answer": {
+      "writers": "middleware.js",
+      "guard": "none needed, middleware.js:23",
+      "verdict": "harmless"
+    },
+    "built pages": {
+      "writers": "scripts/PrerenderService.js",
+      "guard": "none needed, scripts/PrerenderService.js:133",
+      "verdict": "one writer"
+    },
+    "behaviour check count and page globals": {
+      "writers": "scripts/behaviour/CheckResultService.mjs, scripts/behaviour/PageLoadService.mjs",
+      "guard": "none needed, scripts/behaviour/HydratedPageCheckService.mjs:201",
+      "verdict": "one writer"
+    },
+    "import ask number": {
+      "writers": "src/services/imports/ImportRetryService.js",
+      "guard": "src/services/imports/ImportRetryService.js:20",
+      "verdict": "guarded"
+    }
+  },
+  "kept": {
+    "api": "0214ff1b6817"
+  },
+  "misses": [],
+  "seal": "7da36f5e28e7"
+}

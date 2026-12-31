@@ -79,7 +79,7 @@ await build({
   mode: 'development',
   logLevel: 'warn',
   build: {
-    ssr: resolve(ROOT, 'scripts/behaviour/client.jsx'),
+    ssr: resolve(ROOT, 'scripts/behaviour/PageHydrationService.jsx'),
     outDir: OUT,
     emptyOutDir: true,
     copyPublicDir: false,
@@ -87,7 +87,7 @@ await build({
 });
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 makeDom('<!doctype html><html><body></body></html>', 'https://deluxlavello.com/');
-const { hydrate, act } = await import(pathToFileURL(resolve(OUT, 'client.js')).href);
+const { hydrate, act } = await import(pathToFileURL(resolve(OUT, 'PageHydrationService.js')).href);
 
 const settle = async () => {
   for (let i = 0; i < 5; i += 1) {

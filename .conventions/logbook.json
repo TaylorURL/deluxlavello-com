@@ -1,0 +1,26 @@
+{
+  "runs": [
+    {
+      "ran": "2026-12-31",
+      "read": 64,
+      "skipped": 0,
+      "spotted": 0,
+      "left": 0
+    }
+  ],
+  "decisions": {
+    ".agents/Project.md": "review finding 3 accepted; an image gets two retries, and the line and the comment in ImageRetryService.js now say so.",
+    "scripts/PrerenderService.js": "review finding 2 accepted; the reload flag is read back before the reload.",
+    "src/services/imports/ImportRetryService.js": "split from LazyRouteService.js so pages and the Spanish file share one retry; the ask number is counted across every import so no failed address is asked twice.",
+    "src/hooks/translations/useTranslation.js": "review finding 1 accepted; a failed download of the Spanish file is asked for at a new address and forgotten, so the next page asks again.",
+    "rounds": "run directly against the end conditions, because the loop script acts on the machine the session is on.",
+    ".github/workflows/ci.yml": "left as it is, because every repo carries the same file.",
+    "README.md": "no logo, because the logo rule covers personal repos and this one belongs to an organization.",
+    "scripts/behaviour/": "the checks stay; npm test runs them as the merge gate, and they guard adoption, Spanish, theme, menus and image recovery.",
+    "src/components/layout/, src/components/ui/, src/constants/seo/, src/views/home/, src/views/legal/": "kept, since none has a plural that reads clearly as a name for what it holds.",
+    "src/views/practices/": "renamed from companies because constants/ already calls the business a practice.",
+    "scripts/behaviour/CheckResultService.mjs": "a service, not a utility, because it prints and keeps a count.",
+    "src/services/translations/TranslationService.js": "moved out of utils because it rewrites the page and keeps what it replaced, so it is not a pure helper."
+  },
+  "misses": []
+}
