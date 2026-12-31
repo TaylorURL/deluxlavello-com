@@ -1,4 +1,4 @@
-import { check } from './CheckUtility.mjs';
+import { check } from './CheckResultService.mjs';
 import { act, click, load, unmount } from './PageLoadService.mjs';
 
 const text = (document, selector) => document.querySelector(selector)?.textContent.trim();

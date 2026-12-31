@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { page } from './BuiltPageUtility.mjs';
-import { check } from './CheckUtility.mjs';
+import { check } from './CheckResultService.mjs';
 
 const open = () => {
   const dom = new JSDOM(readFileSync(page('/'), 'utf8'), {

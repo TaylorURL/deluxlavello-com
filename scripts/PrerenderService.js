@@ -66,7 +66,7 @@ const spanishFor = (html) => {
 const PRELOAD = /<link\s[^>]*rel="preload"[^>]*as="image"[^>]*\/?>/gi;
 
 // The bundle loads one frame after first paint so it does not compete with the stylesheet and fonts.
-// A bundle removed by a later deploy reloads the document once; the flag stops a loop.
+// A bundle removed by a later deploy reloads the document once; the flag, read back, stops a loop.
 const boot = (src) =>
   `<script type="module">
       const flag = 'delux:bundle-reload'
@@ -76,8 +76,10 @@ const boot = (src) =>
           () => {
             let spent = true
             try {
-              spent = sessionStorage.getItem(flag) === '1'
-              sessionStorage.setItem(flag, '1')
+              if (sessionStorage.getItem(flag) !== '1') {
+                sessionStorage.setItem(flag, '1')
+                spent = sessionStorage.getItem(flag) !== '1'
+              }
             } catch {}
             if (!spent) location.reload()
           }

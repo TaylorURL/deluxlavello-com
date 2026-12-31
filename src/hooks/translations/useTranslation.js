@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { LABELS, translate } from '@app/utils/translations/TranslationUtility.js';
+import { addressIn, importAgain } from '@app/services/imports/ImportRetryService.js';
+import { LABELS, translate } from '@app/services/translations/TranslationService.js';
 
 // The document carries the Spanish for its own page, so the first swap needs no request.
 // The rest is fetched once, only for a reader who has chosen Spanish.
@@ -16,7 +17,16 @@ const inlineWords = () => {
 
 let everything = null;
 const loadEverything = () => {
-  everything ??= import('@i18n/es.json').then((module) => module.default);
+  everything ??= import('@i18n/es.json')
+    .catch((error) => importAgain(addressIn(error), error))
+    .then(
+      (module) => module.default,
+      (error) => {
+        // Forgotten, so the next page asks again.
+        everything = null;
+        throw error;
+      },
+    );
   return everything;
 };
 

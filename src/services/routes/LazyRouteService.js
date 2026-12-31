@@ -1,27 +1,12 @@
+import { addressIn, importAgain } from '@app/services/imports/ImportRetryService.js';
+
 // Retries a lazy page import a release dropped with a `retry` parameter, then reloads the document
 // once per visit if that file is really gone. Still failing, it throws to RouteBoundary.
 let reloading = false;
 
 const ALLOWANCE = 'route-reload';
-const ATTEMPTS = 4;
-const BACKOFF = 400;
 // Long enough for an answer on a connection that is merely slow.
 const STATUS_MS = 4000;
-
-const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-// The built URL the failed import asked for. The browser names it only in the error it throws,
-// because each specifier is rewritten to a real URL at build time.
-function addressIn(error) {
-  const found = String(error?.message || '').match(/\bhttps?:\/\/[^\s'"]+/);
-  return found ? found[0] : null;
-}
-
-function askAgain(address, attempt) {
-  const next = new URL(address);
-  next.searchParams.set('retry', String(attempt));
-  return import(/* @vite-ignore */ next.href);
-}
 
 // Private browsing and a blocked-storage setting throw on the property itself
 // rather than on the call, so every read of it is guarded.
@@ -52,9 +37,8 @@ function spend() {
   }
 }
 
-// A dropped request and a file a release moved throw the same error, so the address is
-// asked for directly. Only an answer saying it is gone is worth a reload; no answer at all
-// means the connection, and reloading then costs the reader the page they still have.
+// A dropped request and a file a release moved throw the same error, so the status tells them
+// apart: 0 means no answer, when a reload would cost the reader the page still on screen.
 function askStatus(address) {
   return new Promise((settle) => {
     try {
@@ -101,15 +85,12 @@ export default function LazyRouteService(load) {
     // Each wait triples, so a few seconds of lost requests against a file that is still
     // the current one is ridden out here rather than spent on a reload asking the same address.
     const address = addressIn(failure);
-    for (let attempt = 2; address && attempt <= ATTEMPTS; attempt += 1) {
-      await pause(BACKOFF * 3 ** (attempt - 2));
-      try {
-        const page = await askAgain(address, attempt);
-        restore();
-        return page;
-      } catch (error) {
-        failure = error;
-      }
+    try {
+      const page = await importAgain(address, failure);
+      restore();
+      return page;
+    } catch (error) {
+      failure = error;
     }
 
     // A reader with no connection has nothing to reload into, and would lose

@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { DIST, page } from './BuiltPageUtility.mjs';
-import { check } from './CheckUtility.mjs';
+import { check } from './CheckResultService.mjs';
 
 function checkDocuments() {
   console.log('\nThe served documents');

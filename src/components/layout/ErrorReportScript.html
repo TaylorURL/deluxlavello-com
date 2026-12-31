@@ -166,8 +166,6 @@
         })
         .join(', ');
     }
-    // A <picture> does not fall back to its <img src> once a webp fails; emptying each srcset forces it.
-    // Keep the <source> nodes: React owns them and its next update would break.
     function sameFile(one, other) {
       function bare(address) {
         return String(address || '')
@@ -190,6 +188,8 @@
       // The fallback was never requested, so it goes without ?retry.
       return requested(own);
     }
+    // A <picture> does not fall back to its <img src> once a webp fails; emptying each srcset forces it.
+    // Keep the <source> nodes: React owns them and its next update would break.
     function stopOffering(target) {
       var picture = target.parentElement;
       if (!picture) return;
@@ -303,9 +303,8 @@
       };
       seen.timer = setTimeout(read, RECOVERY_MS);
     }
-    // A failed stylesheet leaves the page unstyled and is never re-requested, so it is asked again
-    // with ?retry=N (the browser caches the failed URL). A dropped connection fails an immediate
-    // ask too, so later asks wait out a few seconds, or go as soon as the browser is back online.
+    // Milliseconds before each new ask for a failed stylesheet, at ?retry=N as the browser caches
+    // the failed URL. The later ones outlast a dropped connection, or go once it is back online.
     var SHEET_WAITS = [0, 2000, 6000, 15000];
     var sheetsAsked = {};
     var sheetsLost = [];

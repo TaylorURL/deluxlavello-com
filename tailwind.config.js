@@ -22,7 +22,7 @@ export default {
         display: ['var(--font-display)'],
         body: ['var(--font-body)'],
       },
-      // Sizes only: the line height comes from the element, as it always has.
+      // Sizes only: the line height comes from the element.
       fontSize: {
         xs: 'var(--text-xs)',
         sm: 'var(--text-sm)',
