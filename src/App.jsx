@@ -1,6 +1,5 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import { ROUTE_TABLE } from '@constants/routes/RouteConstants.js';
 import Footer from '@components/layout/Footer.jsx';
 import Header from '@components/layout/Header.jsx';
 import IconSprite from '@components/layout/IconSprite.jsx';
@@ -11,15 +10,13 @@ import ThumbBar from '@components/layout/ThumbBar.jsx';
 import UtilityBar from '@components/layout/UtilityBar.jsx';
 import { PreferencesProvider } from '@context/preferences/PreferencesContext.jsx';
 import usePreferences from '@hooks/preferences/usePreferences.js';
-import LazyRouteService from '@app/services/routes/LazyRouteService.js';
+import { LAZY_ROUTES } from '@app/services/routes/LandingRouteService.js';
 import useTranslation from '@hooks/translations/useTranslation.js';
 import { firmYear } from '@app/utils/dates/YearUtility.js';
 
-// Pages load on request; the server build passes resolved routes instead so
-// the prerendered document holds the page itself.
-const LAZY = ROUTE_TABLE.map((r) => ({ path: r.path, Component: lazy(LazyRouteService(r.load)) }));
-
-export default function App({ routes = LAZY, year }) {
+// Pages load on request. The server build passes every page resolved, and the browser passes the
+// one it landed on, so the prerendered page is never replaced by an empty one.
+export default function App({ routes = LAZY_ROUTES, year }) {
   return (
     <PreferencesProvider>
       <Site routes={routes} year={year} />
