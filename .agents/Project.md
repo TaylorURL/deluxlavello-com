@@ -29,6 +29,7 @@ Language and theme (light, dark, slate, system) are saved in `localStorage` and 
 
 - Each page is its own hashed file, so a tab left open across a release asks for a file that is gone. `src/services/imports/ImportRetryService.js` asks again with a `retry` parameter on the address, because the browser caches the failed import under the original address and a plain second call never reaches the network.
 - If the file is really gone, the document reloads, once per visit. The allowance comes back when any page arrives, so a page missing for good never becomes a refresh loop.
+- The page a reader lands on is loaded before React adopts the served markup (`src/services/routes/LandingRouteService.js`). Adopting first lets any state change empty the page until its file arrives, and the footer jumps.
 - `RouteBoundary` sits above the loading boundary: header and footer stay up, and the page area gets a reload button and a link home.
 
 ## Images
